@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Kognitif — Modul 5: Cerita &amp; Game Santai</title>
+  <meta name="description" content="Modul Cerita, Teka-Teki Naratif, dan Game Santai versi ringkas sesuai level. 100% offline." />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #ECE8E0;
+      --card: #FDFCFA;
+      --ink: #1F2924;
+      --muted: #5A665F;
+      --accent: #2F5D50;
+      --accent-hover: #24493F;
+      --accent-soft: #E1EAE6;
+      --warn: #9A5B13;
+      --warn-soft: #F7ECDC;
+      --err: #8F2D2D;
+      --err-soft: #F6E4E4;
+      --border: #D8D2C6;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(31, 41, 36, 0.05);
+    }
+    [data-theme="dark"] {
+      --bg: #141917;
+      --surface: #1C2320;
+      --card: #222B27;
+      --ink: #E8ECE9;
+      --muted: #9BA8A1;
+      --accent: #5FA38E;
+      --accent-hover: #4C8C78;
+      --accent-soft: #233831;
+      --warn: #E2A85D;
+      --warn-soft: #352919;
+      --err: #E07A7A;
+      --err-soft: #381F1F;
+      --border: #303B36;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px 64px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .header-inner {
+      max-width: 820px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--accent); font-weight: 600; font-size: 0.88rem; margin-left: 6px; }
+    .nav-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .nav-row::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 8px 12px; min-height: 40px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .nav-btn:hover { background: var(--surface); color: var(--ink); }
+    .nav-btn.active { background: var(--accent); color: #fff; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-top: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-soft {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-top: 12px;
+    }
+    h1 { font-size: 1.4rem; margin: 18px 0 4px; line-height: 1.3; }
+    h2 { font-size: 1.12rem; margin: 0 0 10px; }
+    h3 { font-size: 0.98rem; margin: 10px 0 6px; }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px;
+    }
+    @media (max-width: 560px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+    .stat-val { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      padding: 7px 12px; min-height: 38px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .item-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600; background: var(--surface); color: var(--muted);
+    }
+    .badge.mudah { background: var(--accent-soft); color: var(--accent); }
+    .badge.sedang { background: var(--warn-soft); color: var(--warn); }
+    .badge.sulit { background: var(--err-soft); color: var(--err); }
+    .badge.done { background: var(--accent); color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 15px; min-height: 44px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface); }
+    .btn-sm { padding: 8px 12px; min-height: 38px; font-size: 0.85rem; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin: 12px 0 4px; }
+    input[type="text"], textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--card); color: var(--ink);
+      font-family: inherit; font-size: 0.95rem;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .prose { white-space: pre-line; line-height: 1.75; max-width: 66ch; }
+    .verdict { border-radius: 10px; padding: 12px 14px; margin-top: 12px; border: 1px solid transparent; }
+    .verdict.tepat { background: var(--accent-soft); border-color: var(--accent); }
+    .verdict.mendekati { background: var(--warn-soft); border-color: var(--warn); }
+    .verdict.meleset { background: var(--err-soft); border-color: var(--err); }
+    .lateral-q { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    .lateral-q button { width: 100%; text-align: left; background: none; border: none; color: var(--ink); font-weight: 600; cursor: pointer; padding: 0; }
+    .lateral-ans { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+    .game-board { display: grid; gap: 8px; margin: 14px auto; justify-content: center; }
+    .g-cell {
+      min-width: 48px; min-height: 48px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-size: 1.2rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none;
+    }
+    .g-cell.lit { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .g-cell.hit { background: var(--accent-soft); border-color: var(--accent); }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: var(--bg); padding: 10px 18px;
+      border-radius: 999px; font-size: 0.88rem; font-weight: 600; z-index: 50; display: none;
+    }
+    .hidden { display: none !important; }
+    .bar-track { height: 10px; border-radius: 999px; background: var(--surface); overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+    footer { border-top: 1px solid var(--border); padding: 18px 16px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">Latihan Kognitif <span>Modul 5: Cerita</span></a>
+    <nav class="nav-row" aria-label="Navigasi Modul Cerita">
+      <button class="nav-btn active" data-view="cerita">Cerita</button>
+      <button class="nav-btn" data-view="game">Game Santai</button>
+      <button class="nav-btn" data-view="catatan">Pelajaran</button>
+      <button class="nav-btn" data-view="statistik">Statistik</button>
+      <button class="nav-btn" data-view="tambah">Tambah</button>
+      <a class="nav-btn" href="index.html">Beranda</a>
+      <button class="nav-btn" id="themeBtn">Tema</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- DAFTAR CERITA -->
+  <section id="view-cerita">
+    <h1>Cerita &amp; Teka-Teki Naratif</h1>
+    <p class="muted">Isi kesimpulan Anda sebelum solusi dibuka, lalu catat pelajarannya. Terhubung ke <code>cerita-bank.js</code> jika file tersedia.</p>
+
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-val" id="s-xp">0</div><div class="stat-lbl">XP Cerita</div></div>
+      <div class="stat-box"><div class="stat-val" id="s-lvl">1</div><div class="stat-lbl">Level</div></div>
+      <div class="stat-box"><div class="stat-val" id="s-done">0/0</div><div class="stat-lbl">Selesai</div></div>
+      <div class="stat-box"><div class="stat-val" id="s-lessons">0</div><div class="stat-lbl">Pelajaran</div></div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="chip active" data-cat="semua">Semua</button>
+      <button class="chip" data-cat="lateral">Lateral</button>
+      <button class="chip" data-cat="logika">Logika</button>
+      <button class="chip" data-cat="misteri">Misteri 2 Menit</button>
+      <button class="chip" data-cat="intrik">Intrik</button>
+    </div>
+
+    <div id="story-list" class="grid"></div>
+  </section>
+
+  <!-- BACA CERITA -->
+  <section id="view-baca" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+      <button class="btn btn-outline btn-sm" id="btn-back">&larr; Kembali</button>
+      <div class="badge-row" id="reader-badges"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="reader-title"></h2>
+      <div id="reader-body" class="prose"></div>
+
+      <div id="lateral-box" class="hidden" style="margin-top:14px;">
+        <h3>Ajukan Pertanyaan Ya / Tidak</h3>
+        <div id="lateral-list"></div>
+      </div>
+
+      <div class="card-soft">
+        <strong>Pertanyaan Utama</strong>
+        <p id="reader-question" style="margin:6px 0 0; font-weight:600;"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kesimpulan Anda (Wajib Diisi)</h2>
+      <p class="muted">Tombol <strong>Lihat Solusi</strong> aktif setelah ketiga kolom diisi.</p>
+      <label for="inp-facts">1. Fakta penting yang saya ingat</label>
+      <textarea id="inp-facts" placeholder="Detail waktu, benda, atau ucapan penting..."></textarea>
+      <label for="inp-guess">2. Dugaan saya</label>
+      <textarea id="inp-guess" placeholder="Jawaban atau pelaku menurut Anda..."></textarea>
+      <label for="inp-reason">3. Alasan saya</label>
+      <textarea id="inp-reason" placeholder="Mengapa fakta tersebut mengarah ke dugaan Anda?"></textarea>
+
+      <div id="opt-wrap" class="hidden">
+        <label for="inp-choice">Pilihan paling sesuai (opsional)</label>
+        <select id="inp-choice"></select>
+      </div>
+
+      <button class="btn" id="btn-solve" style="margin-top:12px;" disabled>Lihat Solusi &amp; Nilai</button>
+    </div>
+
+    <div id="solution-card" class="card hidden">
+      <div id="verdict-box" class="verdict"></div>
+      <h3>Solusi Resmi</h3>
+      <p id="sol-text" style="font-weight:600;"></p>
+      <h3>Pembahasan</h3>
+      <p id="sol-exp" class="prose"></p>
+      <h3>Petunjuk Penting</h3>
+      <ul id="sol-clues" style="margin:6px 0 0; padding-left:20px;"></ul>
+
+      <div class="card-soft" style="margin-top:14px;">
+        <h3>Catat Pelajaran (+10 XP Bonus)</h3>
+        <div class="filter-bar" id="lesson-chips" style="margin-top:4px;">
+          <button class="chip" data-lcat="waktu" data-ltxt="Saya melewatkan detail waktu">Detail waktu</button>
+          <button class="chip" data-lcat="karakter" data-ltxt="Saya terlalu cepat percaya tokoh ramah">Terlalu percaya tokoh</button>
+          <button class="chip" data-lcat="motif" data-ltxt="Saya mengabaikan motif">Mengabaikan motif</button>
+          <button class="chip" data-lcat="urutan" data-ltxt="Saya salah membaca urutan kejadian">Urutan kejadian</button>
+          <button class="chip" data-lcat="detail_fisik" data-ltxt="Saya melewatkan detail fisik">Detail fisik</button>
+        </div>
+        <select id="inp-lcat" style="margin-top:8px;">
+          <option value="waktu">Waktu</option>
+          <option value="motif">Motif</option>
+          <option value="karakter">Karakter</option>
+          <option value="urutan">Urutan</option>
+          <option value="detail_fisik">Detail Fisik</option>
+        </select>
+        <textarea id="inp-ltxt" style="margin-top:8px;" placeholder="Tulis pelajaran yang bisa dipakai ulang besok..."></textarea>
+        <button class="btn btn-sm" id="btn-save-lesson" style="margin-top:8px;">Simpan Pelajaran &amp; Selesai</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SANTAI -->
+  <section id="view-game" class="hidden">
+    <h1>Game Santai (Ringkas Sesuai Level)</h1>
+    <p class="muted">Pemanasan ringan observasi, ingatan, dan fokus. Level saat ini: <strong id="g-lvl-lbl">1</strong>.</p>
+    <div class="filter-bar">
+      <button class="chip active" data-gdiff="mudah">Mudah</button>
+      <button class="chip" data-gdiff="sedang">Sedang</button>
+      <button class="chip" data-gdiff="sulit">Sulit</button>
+    </div>
+    <div class="grid">
+      <article class="item-card">
+        <div><span class="badge mudah">Observasi</span><h3>Jejak Hilang Mini</h3><p class="muted">Hafal simbol di kotak, lalu tebak 1 simbol yang menghilang.</p></div>
+        <button class="btn btn-sm" onclick="window._startGame('hilang')">Mainkan</button>
+      </article>
+      <article class="item-card">
+        <div><span class="badge sedang">Ingatan</span><h3>Urutan Ubin Cepat</h3><p class="muted">Ikuti nyala ubin secara berurutan.</p></div>
+        <button class="btn btn-sm" onclick="window._startGame('ubin')">Mainkan</button>
+      </article>
+      <article class="item-card">
+        <div><span class="badge sulit">Fokus</span><h3>Hitung Kilat Merata</h3><p class="muted">Hitung kotak berwarna dengan distribusi acak merata.</p></div>
+        <button class="btn btn-sm" onclick="window._startGame('hitung')">Mainkan</button>
+      </article>
+      <article class="item-card">
+        <div><span class="badge">Strategi</span><h3>Efek Stroop Mini</h3><p class="muted">Pilih warna TINTA teks, abaikan arti katanya.</p></div>
+        <button class="btn btn-sm" onclick="window._startGame('stroop')">Mainkan</button>
+      </article>
+    </div>
+    <div id="game-stage" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="gs-title" style="margin:0;"></h2>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('game-stage').classList.add('hidden')">Tutup</button>
+      </div>
+      <p id="gs-status" class="muted" style="margin-top:6px;"></p>
+      <div id="gs-area" style="margin-top:12px;"></div>
+    </div>
+  </section>
+
+  <!-- CATATAN PELAJARAN -->
+  <section id="view-catatan" class="hidden">
+    <h1>Catatan Pelajaran</h1>
+    <div id="weakness-box" class="card hidden">
+      <strong>Pola Kelemahan Anda</strong>
+      <p id="weakness-text" style="margin:4px 0 0;"></p>
+    </div>
+    <div id="lessons-out"></div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section id="view-statistik" class="hidden">
+    <h1>Statistik &amp; Lencana</h1>
+    <div class="card">
+      <h2>Akurasi per Kategori Cerita</h2>
+      <div id="acc-bars"></div>
+    </div>
+    <div class="card">
+      <h2>Pencapaian</h2>
+      <div id="ach-out" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- TAMBAH CERITA -->
+  <section id="view-tambah" class="hidden">
+    <h1>Tambah Cerita Sendiri</h1>
+    <div class="card">
+      <label for="a-title">Judul</label>
+      <input type="text" id="a-title" />
+      <label for="a-cat">Kategori</label>
+      <select id="a-cat">
+        <option value="misteri">Misteri 2 Menit</option>
+        <option value="lateral">Lateral</option>
+        <option value="logika">Logika</option>
+        <option value="intrik">Intrik</option>
+      </select>
+      <label for="a-diff">Kesulitan</label>
+      <select id="a-diff">
+        <option value="mudah">Mudah (+10 XP)</option>
+        <option value="sedang">Sedang (+20 XP)</option>
+        <option value="sulit">Sulit (+40 XP)</option>
+      </select>
+      <label for="a-body">Isi Cerita</label>
+      <textarea id="a-body" style="min-height:120px;"></textarea>
+      <label for="a-q">Pertanyaan Utama</label>
+      <input type="text" id="a-q" />
+      <label for="a-sol">Solusi Resmi</label>
+      <input type="text" id="a-sol" />
+      <label for="a-kw">Kata Kunci (pisah koma)</label>
+      <input type="text" id="a-kw" />
+      <label for="a-exp">Pembahasan</label>
+      <textarea id="a-exp"></textarea>
+      <button class="btn" id="btn-add" style="margin-top:12px;">Simpan Cerita</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Latihan Kognitif — Modul 5: Cerita &amp; Game Santai. Tersimpan lokal di localStorage.
+</footer>
+<div id="toast" class="toast"></div>
+
+<!-- Bank soal eksternal opsional: buat file cerita-bank.js nanti di folder yang sama -->
+<script src="cerita-bank.js"></script>
+<script>
+(() => {
+  const KEY = 'lk_cerita_v3';
+  const XP_DIFF = { mudah: 10, sedang: 20, sulit: 40 };
+  const CAT_LBL = { lateral: 'Lateral', logika: 'Logika', misteri: 'Misteri 2 Menit', intrik: 'Intrik' };
+  const L_LBL = { waktu: 'Waktu', motif: 'Motif', karakter: 'Karakter', urutan: 'Urutan', detail_fisik: 'Detail Fisik' };
+
+  const FALLBACK_STORIES = [
+    { id: 'fb-1', title: 'Jam Tangan di Ruang Arsip', category: 'misteri', difficulty: 'mudah',
+      text: 'Pukul 20.15 lampu ruang arsip padam 10 menit. Berkas tender hilang. Pak Bima mengaku melihat jam tangannya pukul 20.18 di koridor yang tidak memiliki jendela maupun lampu darurat.',
+      question: 'Apa kesalahan kesaksian Pak Bima?',
+      options: ['Ia mengaku melihat jam di tempat gelap total tanpa cahaya.', 'Ia pulang terlalu malam.', 'Ia tidak mengejar suara langkah.'],
+      correctOption: 0, keywords: ['gelap', 'jam', '20.18', 'cahaya'],
+      solution: 'Ia tidak mungkin membaca jam 20.18 tanpa sumber cahaya.',
+      explanation: 'Cocokkan klaim visual saksi dengan kondisi pencahayaan lingkungan.',
+      clues: ['Tidak ada jendela atau lampu darurat.']
+    },
+    { id: 'fb-2', title: 'Penjaga dan Lampu Mati', category: 'lateral', difficulty: 'mudah',
+      text: 'Seorang penjaga pantai mematikan lampu mercusuar lalu tidur tenang. Paginya ia membaca berita sebuah kapal karam dan menangis menyesal.',
+      question: 'Mengapa ia mematikan lampu?',
+      options: ['Ia mengira tidak ada kapal karena jadwal pelayaran kosong.', 'Ia ingin menyabotase kapal.', 'Generator terbakar.'],
+      correctOption: 0, keywords: ['jadwal', 'kosong', 'tidak ada kapal', 'mengira'],
+      solution: 'Ia mengira laut kosong karena jadwal pelayaran dibatalkan, lalu mematikan lampu untuk menghemat daya.',
+      explanation: 'Tangisannya menunjukkan penyesalan atas kelalaian, bukan niat jahat.',
+      clues: ['Tidur tenang setelah mematikan lampu.', 'Menangis menyesal di pagi hari.'],
+      lateralQA: [{ q: 'Apakah ia berniat mencelakai?', a: 'Tidak.' }, { q: 'Apakah ia tahu ada kapal?', a: 'Tidak.' }]
+    },
+    { id: 'fb-3', title: 'Tiga Kotak Kopi Salah Label', category: 'logika', difficulty: 'mudah',
+      text: 'Ada tiga kotak buram berlabel "Arabika", "Robusta", dan "Campuran". Semua label pasti SALAH. Anda boleh mengambil satu biji dari satu kotak.',
+      question: 'Dari kotak mana Anda mengambil biji?',
+      options: ['Dari kotak berlabel "Campuran".', 'Dari "Arabika".', 'Dari "Robusta".'],
+      correctOption: 0, keywords: ['campuran', 'semua salah', 'murni'],
+      solution: 'Ambil dari kotak "Campuran" karena pasti berisi murni satu jenis.',
+      explanation: 'Satu kepastian di kotak "Campuran" langsung mengunci dua kotak sisanya.',
+      clues: ['Semua label salah.']
+    },
+    { id: 'fb-4', title: 'Tawaran Cepat di Meja Negosiasi', category: 'intrik', difficulty: 'sedang',
+      text: 'Vendor lama mendadak memberi diskon 35% jika kontrak 3 tahun diteken sebelum jam 17.00 hari ini. Semenit sebelumnya, manajer Anda tahu startup lokal baru mengirim proposal uji coba gratis.',
+      question: 'Apa niat sebenarnya vendor lama?',
+      options: ['Mengunci kontrak sebelum direksi membaca penawaran pesaing baru.', 'Murni membantu efisiensi.', 'Sedang kejar target biasa.'],
+      correctOption: 0, keywords: ['mengunci', 'kontrak', 'pesaing', 'tiga tahun'],
+      solution: 'Taktik urgensi buatan dipakai untuk menutup ruang evaluasi pembeli.',
+      explanation: 'Diskon besar + tenggat sempit + kontrak panjang = sinyal menghalangi perbandingan.',
+      clues: ['Batas waktu 17.00 hari ini.', 'Ada proposal pesaing.']
+    }
+  ];
+
+  const ACHS = [
+    { id: 'a1', t: 'Pembaca Pertama', d: 'Selesai 1 cerita.', f: s => s.done.length >= 1 },
+    { id: 'a2', t: 'Detektif Andal', d: '5 kesimpulan tepat.', f: s => s.hist.filter(h => h.v === 'tepat').length >= 5 },
+    { id: 'a3', t: 'Pencatat', d: 'Tulis 10 pelajaran.', f: s => s.lessons.length >= 10 },
+    { id: 'a4', t: 'Penjelajah', d: 'Coba keempat kategori.', f: s => new Set(s.hist.map(h => h.c)).size >= 4 },
+    { id: 'a5', t: 'Pemain Santai', d: 'Selesaikan 5 ronde game.', f: s => (s.gamesPlayed || 0) >= 5 }
+  ];
+
+  const load = () => {
+    try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (_) {}
+    return { xp: 0, done: [], hist: [], lessons: [], custom: [], gamesPlayed: 0, ach: [] };
+  };
+  let S = load(), curCat = 'semua', curStory = null, gDiff = 'mudah';
+  const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+  const lvl = () => Math.max(1, Math.floor(S.xp / 100) + 1);
+  const stories = () => [
+    ...(Array.isArray(window.CERITA_BANK) && window.CERITA_BANK.length ? window.CERITA_BANK : FALLBACK_STORIES),
+    ...S.custom
+  ];
+
+  function toast(m) {
+    const el = document.getElementById('toast');
+    el.textContent = m; el.style.display = 'block';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.style.display = 'none', 2500);
+  }
+  function checkAch() {
+    ACHS.forEach(a => {
+      if (!S.ach.includes(a.id) && a.f(S)) {
+        S.ach.push(a.id); S.xp += 15; toast(`Lencana: ${a.t} (+15 XP)`);
+      }
+    });
+  }
+  function switchView(v) {
+    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(`view-${v}`).classList.remove('hidden');
+    document.querySelectorAll('.nav-btn[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    if (v === 'cerita') renderStories();
+    if (v === 'game') document.getElementById('g-lvl-lbl').textContent = lvl();
+    if (v === 'catatan') renderLessons();
+    if (v === 'statistik') renderStats();
+  }
+
+  function renderStories() {
+    const all = stories();
+    document.getElementById('s-xp').textContent = S.xp;
+    document.getElementById('s-lvl').textContent = lvl();
+    document.getElementById('s-done').textContent = `${S.done.length}/${all.length}`;
+    document.getElementById('s-lessons').textContent = S.lessons.length;
+
+    const list = all.filter(x => curCat === 'semua' || x.category === curCat);
+    document.getElementById('story-list').innerHTML = list.map(s => `
+      <article class="item-card">
+        <div>
+          <div class="badge-row">
+            <span class="badge">${CAT_LBL[s.category] || s.category}</span>
+            <span class="badge ${s.difficulty}">${s.difficulty}</span>
+            ${S.done.includes(s.id) ? '<span class="badge done">Selesai</span>' : ''}
+          </div>
+          <h3>${s.title}</h3>
+          <p class="muted" style="margin:0;">${s.question}</p>
+        </div>
+        <button class="btn btn-sm" onclick="window._open('${s.id}')">${S.done.includes(s.id) ? 'Uji Ulang' : 'Mulai Baca'}</button>
+      </article>
+    `).join('');
+  }
+
+  window._open = id => {
+    const s = stories().find(x => x.id === id);
+    if (!s) return;
+    curStory = s;
+    switchView('baca');
+    document.getElementById('reader-title').textContent = s.title;
+    document.getElementById('reader-body').textContent = s.text;
+    document.getElementById('reader-question').textContent = s.question;
+    document.getElementById('reader-badges').innerHTML = `<span class="badge">${CAT_LBL[s.category] || s.category}</span><span class="badge ${s.difficulty}">${s.difficulty}</span>`;
+    ['inp-facts', 'inp-guess', 'inp-reason', 'inp-ltxt'].forEach(i => document.getElementById(i).value = '');
+    document.getElementById('btn-solve').disabled = true;
+    document.getElementById('solution-card').classList.add('hidden');
+
+    const ow = document.getElementById('opt-wrap');
+    if (s.options) {
+      ow.classList.remove('hidden');
+      document.getElementById('inp-choice').innerHTML = `<option value="-1">-- Pilih jawaban --</option>` + s.options.map((o, i) => `<option value="${i}">${o}</option>`).join('');
+    } else ow.classList.add('hidden');
+
+    const lb = document.getElementById('lateral-box');
+    if (s.lateralQA) {
+      lb.classList.remove('hidden');
+      document.getElementById('lateral-list').innerHTML = s.lateralQA.map((q, i) => `
+        <div class="lateral-q">
+          <button onclick="document.getElementById('la-${i}').classList.toggle('hidden')">Tanya: ${q.q}</button>
+          <div id="la-${i}" class="lateral-ans hidden">Jawab: ${q.a}</div>
+        </div>
+      `).join('');
+    } else lb.classList.add('hidden');
+  };
+
+  const checkForm = () => {
+    const ok = ['inp-facts', 'inp-guess', 'inp-reason'].every(id => document.getElementById(id).value.trim().length > 2);
+    document.getElementById('btn-solve').disabled = !ok;
+  };
+  ['inp-facts', 'inp-guess', 'inp-reason'].forEach(id => document.getElementById(id).addEventListener('input', checkForm));
+
+  document.getElementById('btn-solve').addEventListener('click', () => {
+    const txt = (document.getElementById('inp-guess').value + ' ' + document.getElementById('inp-reason').value).toLowerCase();
+    const ch = Number(document.getElementById('inp-choice')?.value ?? -1);
+    const hits = (curStory.keywords || []).filter(k => txt.includes(k.toLowerCase())).length;
+    let v = 'meleset', mult = 0.3;
+    if (ch === curStory.correctOption && curStory.correctOption !== undefined) { v = 'tepat'; mult = 1; }
+    else if (hits >= 2) { v = 'tepat'; mult = 1; }
+    else if (hits === 1) { v = 'mendekati'; mult = 0.6; }
+
+    const gain = Math.round((XP_DIFF[curStory.difficulty] || 15) * mult);
+    S.xp += gain;
+    if (!S.done.includes(curStory.id)) S.done.push(curStory.id);
+    S.hist.push({ id: curStory.id, c: curStory.category, v, ts: Date.now() });
+    checkAch(); save();
+
+    const vb = document.getElementById('verdict-box');
+    vb.className = `verdict ${v}`;
+    vb.innerHTML = `<strong style="text-transform:uppercase;">${v}</strong> &middot; +${gain} XP`;
+    document.getElementById('sol-text').textContent = curStory.solution;
+    document.getElementById('sol-exp').textContent = curStory.explanation;
+    document.getElementById('sol-clues').innerHTML = (curStory.clues || []).map(c => `<li>${c}</li>`).join('');
+    document.getElementById('solution-card').classList.remove('hidden');
+  });
+
+  document.getElementById('lesson-chips').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    document.getElementById('inp-lcat').value = c.dataset.lcat;
+    document.getElementById('inp-ltxt').value = c.dataset.ltxt;
+  });
+  document.getElementById('btn-save-lesson').addEventListener('click', () => {
+    const t = document.getElementById('inp-ltxt').value.trim();
+    if (!t) { toast('Isi pelajaran dulu.'); return; }
+    S.lessons.push({ title: curStory.title, cat: document.getElementById('inp-lcat').value, text: t });
+    S.xp += 10; checkAch(); save(); toast('Pelajaran disimpan (+10 XP)'); switchView('cerita');
+  });
+
+  window._startGame = kind => {
+    const st = document.getElementById('game-stage');
+    const area = document.getElementById('gs-area');
+    const title = document.getElementById('gs-title');
+    const status = document.getElementById('gs-status');
+    st.classList.remove('hidden');
+    const diffBoost = gDiff === 'mudah' ? 0 : gDiff === 'sedang' ? 1 : 2;
+    const reward = gDiff === 'mudah' ? 5 : gDiff === 'sedang' ? 10 : 15;
+
+    if (kind === 'hilang') {
+      title.textContent = 'Jejak Hilang Mini';
+      const syms = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'M', 'P'];
+      const count = 4 + diffBoost * 2;
+      const pool = [...syms].sort(() => Math.random() - 0.5).slice(0, count);
+      const missing = pool[Math.floor(Math.random() * pool.length)];
+      status.textContent = 'Hafalkan semua huruf berikut (3 detik)...';
+      area.innerHTML = `<div class="game-board" style="grid-template-columns:repeat(${count <= 4 ? 2 : 3}, 1fr);">${pool.map(x => `<div class="g-cell">${x}</div>`).join('')}</div>`;
+      setTimeout(() => {
+        const shown = pool.filter(x => x !== missing).sort(() => Math.random() - 0.5);
+        const choices = [...pool].sort(() => Math.random() - 0.5);
+        status.textContent = 'Huruf mana yang menghilang?';
+        area.innerHTML = `<div class="game-board" style="grid-template-columns:repeat(${count <= 4 ? 2 : 3}, 1fr);">${shown.map(x => `<div class="g-cell">${x}</div>`).join('')}</div>
+          <div class="filter-bar" style="justify-content:center;">${choices.map(c => `<button class="btn btn-outline btn-sm" onclick="window._ansGame('${c}','${missing}',${reward})">${c}</button>`).join('')}</div>`;
+      }, 3000);
+    }
+
+    if (kind === 'ubin') {
+      title.textContent = 'Urutan Ubin Cepat';
+      const len = 3 + diffBoost;
+      const seq = Array.from({ length: len }, () => Math.floor(Math.random() * 9));
+      let idx = 0, input = [];
+      status.textContent = 'Perhatikan urutan nyala ubin...';
+      area.innerHTML = `<div class="game-board" style="grid-template-columns:repeat(3, 60px);">${Array.from({ length: 9 }, (_, i) => `<button class="g-cell" id="u-${i}" disabled></button>`).join('')}</div>`;
+      const timer = setInterval(() => {
+        document.querySelectorAll('.g-cell').forEach(c => c.classList.remove('lit'));
+        if (idx >= seq.length) {
+          clearInterval(timer);
+          status.textContent = `Ketuk kembali ${len} ubin sesuai urutan.`;
+          document.querySelectorAll('.g-cell').forEach((c, i) => {
+            c.disabled = false;
+            c.onclick = () => {
+              c.classList.add('hit'); setTimeout(() => c.classList.remove('hit'), 180);
+              input.push(i);
+              if (input[input.length - 1] !== seq[input.length - 1]) {
+                status.textContent = 'Salah urutan. Coba lagi.';
+                document.querySelectorAll('.g-cell').forEach(b => b.disabled = true);
+              } else if (input.length === seq.length) {
+                S.xp += reward; S.gamesPlayed = (S.gamesPlayed || 0) + 1; checkAch(); save();
+                status.textContent = `Tepat! +${reward} XP.`;
+                document.querySelectorAll('.g-cell').forEach(b => b.disabled = true);
+              }
+            };
+          });
+          return;
+        }
+        document.getElementById(`u-${seq[idx++]}`).classList.add('lit');
+      }, 650);
+    }
+
+    if (kind === 'hitung') {
+      title.textContent = 'Hitung Kilat Merata';
+      const min = gDiff === 'mudah' ? 4 : gDiff === 'sedang' ? 6 : 8;
+      const max = gDiff === 'mudah' ? 8 : gDiff === 'sedang' ? 11 : 14;
+      const target = min + Math.floor(Math.random() * (max - min + 1));
+      const cells = Array.from({ length: 20 }, (_, i) => i < target).sort(() => Math.random() - 0.5);
+      status.textContent = 'Hitung cepat jumlah kotak berwarna!';
+      area.innerHTML = `<div class="game-board" style="grid-template-columns:repeat(5, 48px);">${cells.map(on => `<div class="g-cell ${on ? 'lit' : ''}" style="min-height:42px;"></div>`).join('')}</div>`;
+      setTimeout(() => {
+        status.textContent = 'Ada berapa kotak berwarna tadi?';
+        const opts = [];
+        for (let n = min; n <= max; n++) opts.push(n);
+        area.innerHTML = `<div class="filter-bar" style="justify-content:center;">${opts.map(n => `<button class="btn btn-outline btn-sm" onclick="window._ansGame(${n},${target},${reward})">${n}</button>`).join('')}</div>`;
+      }, gDiff === 'mudah' ? 2200 : 1600);
+    }
+
+    if (kind === 'stroop') {
+      title.textContent = 'Efek Stroop Mini';
+      const colors = [
+        { name: 'MERAH', hex: '#B91C1C' },
+        { name: 'HIJAU', hex: '#15803D' },
+        { name: 'BIRU', hex: '#1D4ED8' },
+        { name: 'KUNING', hex: '#B45309' }
+      ];
+      const word = colors[Math.floor(Math.random() * colors.length)];
+      const ink = colors[Math.floor(Math.random() * colors.length)];
+      status.textContent = 'Pilih WARNA TINTA (bukan tulisannya)!';
+      area.innerHTML = `<div style="text-align:center; font-size:2rem; font-weight:800; color:${ink.hex}; margin:14px 0;">${word.name}</div>
+        <div class="filter-bar" style="justify-content:center;">${colors.map(c => `<button class="btn btn-outline btn-sm" onclick="window._ansGame('${c.name}','${ink.name}',${reward})">${c.name}</button>`).join('')}</div>`;
+    }
+  };
+
+  window._ansGame = (pick, ans, rew) => {
+    const ok = String(pick) === String(ans);
+    if (ok) { S.xp += rew; S.gamesPlayed = (S.gamesPlayed || 0) + 1; checkAch(); save(); }
+    document.getElementById('gs-status').textContent = ok ? `Benar (${ans})! +${rew} XP.` : `Kurang tepat. Jawaban benar: ${ans}.`;
+    document.getElementById('gs-area').innerHTML = '';
+  };
+
+  function renderLessons() {
+    const grp = {};
+    S.lessons.forEach(l => (grp[l.cat] ||= []).push(l));
+    const ent = Object.entries(grp).sort((a, b) => b[1].length - a[1].length);
+    const wb = document.getElementById('weakness-box');
+    if (ent.length) {
+      wb.classList.remove('hidden');
+      document.getElementById('weakness-text').textContent = `Paling sering muncul: ${L_LBL[ent[0][0]]} (${ent[0][1].length} catatan).`;
+    } else wb.classList.add('hidden');
+    document.getElementById('lessons-out').innerHTML = ent.length === 0
+      ? '<div class="card">Belum ada catatan pelajaran.</div>'
+      : ent.map(([c, ls]) => `<div class="card"><h2>${L_LBL[c]} (${ls.length})</h2>${ls.map(l => `<div class="card-soft"><strong>${l.title}</strong><p style="margin:4px 0 0;">${l.text}</p></div>`).join('')}</div>`).join('');
+  }
+
+  function renderStats() {
+    document.getElementById('acc-bars').innerHTML = Object.keys(CAT_LBL).map(c => {
+      const it = S.hist.filter(h => h.c === c);
+      const ok = it.filter(h => h.v === 'tepat').length;
+      const pct = it.length ? Math.round((ok / it.length) * 100) : 0;
+      return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:0.9rem;"><strong>${CAT_LBL[c]}</strong><span class="muted">${ok}/${it.length} (${pct}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+    }).join('');
+    document.getElementById('ach-out').innerHTML = ACHS.map(a => {
+      const o = S.ach.includes(a.id);
+      return `<div class="card-soft" style="opacity:${o ? 1 : 0.55};"><span class="badge ${o ? 'done' : ''}">${o ? 'Terbuka' : 'Terkunci'}</span><h3 style="margin:6px 0 2px;">${a.t}</h3><p class="muted" style="margin:0;">${a.d}</p></div>`;
+    }).join('');
+  }
+
+  document.getElementById('btn-add').addEventListener('click', () => {
+    const title = document.getElementById('a-title').value.trim();
+    const text = document.getElementById('a-body').value.trim();
+    const question = document.getElementById('a-q').value.trim();
+    const solution = document.getElementById('a-sol').value.trim();
+    if (!title || !text || !question || !solution) { toast('Lengkapi kolom wajib.'); return; }
+    S.custom.push({
+      id: 'c-' + Date.now(), title, category: document.getElementById('a-cat').value,
+      difficulty: document.getElementById('a-diff').value, text, question, solution,
+      keywords: document.getElementById('a-kw').value.split(',').map(x => x.trim()).filter(Boolean),
+      explanation: document.getElementById('a-exp').value.trim() || solution,
+      clues: ['Bandingkan fakta di cerita dengan solusi Anda.']
+    });
+    save(); toast('Cerita ditambahkan.'); switchView('cerita');
+  });
+
+  document.querySelectorAll('.nav-btn[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+  document.getElementById('btn-back').addEventListener('click', () => switchView('cerita'));
+  document.querySelectorAll('.chip[data-cat]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-cat]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); curCat = b.dataset.cat; renderStories();
+  }));
+  document.querySelectorAll('.chip[data-gdiff]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-gdiff]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); gDiff = b.dataset.gdiff;
+  }));
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+
+  renderStories();
+})();
+</script>
+</body>
+</html>
