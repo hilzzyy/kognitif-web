@@ -175,12 +175,13 @@
   .btn-warn { background: var(--warn-soft); color: var(--warn); }
   .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.84rem; }
   .btn-block { width: 100%; }
+
   .spot-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     width: 100%;
-    max-width: min(340px, 92vw);
+    max-width: min(360px, 92vw);
     margin: 12px auto;
   }
   .spot-cell {
@@ -195,16 +196,43 @@
     justify-content: center;
     cursor: pointer;
     font-weight: 700;
-    font-size: clamp(1rem, 4.5vw, 1.35rem);
+    font-size: clamp(0.95rem, 4vw, 1.3rem);
     padding: 0;
     color: var(--text);
     transition: transform 0.12s, background 0.15s, border-color 0.15s;
   }
   .spot-cell.found, .spot-cell.ok { border-color: var(--success); background: var(--success-soft); color: var(--success); }
   .spot-cell.miss, .spot-cell.bad { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
-  .spot-cell.lit { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .spot-cell.lit { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(0.96); }
+  .spot-cell.wall { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .spot-cell.target-node { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
 
-  /* Area khusus Lacak Target (MOT) & Deteksi Simetri ramah HP */
+  .poscol-grid {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    max-width: min(340px, 92vw);
+    margin: 12px auto;
+  }
+  .poscol-box {
+    aspect-ratio: 1.25;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    border: 2px solid rgba(0,0,0,0.1);
+  }
+  .poscol-box.hidden-box {
+    background: var(--surface-2) !important;
+    color: var(--text-muted);
+    text-shadow: none;
+    border: 1.5px dashed var(--border);
+  }
+
   .track-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -229,8 +257,8 @@
   }
   .track-dot-btn:active { transform: scale(0.95); }
   .track-dot {
-    width: clamp(32px, 10vw, 42px);
-    height: clamp(32px, 10vw, 42px);
+    width: clamp(30px, 9vw, 40px);
+    height: clamp(30px, 9vw, 40px);
     border-radius: 50%;
     background: var(--text-muted);
     opacity: 0.35;
@@ -279,6 +307,26 @@
     background: var(--accent);
     border-color: var(--accent);
   }
+
+  .rhythm-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 4px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto;
+    font-weight: 800;
+    font-size: 1.1rem;
+    transition: transform 0.08s, border-color 0.08s, background 0.08s;
+  }
+  .rhythm-ring.pulse {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: scale(1.1);
+  }
+
   input:focus, textarea:focus, select:focus { border-color: var(--accent); }
   textarea { resize: vertical; min-height: 90px; }
   label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
@@ -334,7 +382,7 @@
     display: flex; flex-direction: column; box-shadow: var(--shadow);
   }
   .game-thumb {
-    width: 100%; height: 92px; background: var(--surface-2);
+    width: 100%; height: 88px; background: var(--surface-2);
     display: flex; align-items: center; justify-content: center;
     border-bottom: 1px solid var(--border);
   }
@@ -391,20 +439,10 @@
   .board-cell.active { background: var(--accent); color: #fff; }
   .board-cell .coord { position: absolute; top: 2px; left: 3px; font-size: 0.56rem; opacity: 0.7; font-weight: 500; }
 
-  .spot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 300px; margin: 10px auto; }
-  .spot-cell {
-    aspect-ratio: 1; border-radius: 10px; background: var(--surface-2);
-    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 0; color: var(--text);
-  }
-  .spot-cell.found, .spot-cell.ok { border-color: var(--success); background: var(--success-soft); color: var(--success); }
-  .spot-cell.miss, .spot-cell.bad { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
-  .spot-cell.lit { background: var(--accent); color: #fff; border-color: var(--accent); }
-
   .arena-box {
     background: var(--bg); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 18px; text-align: center;
-    min-height: 230px; display: flex; flex-direction: column;
+    min-height: 250px; display: flex; flex-direction: column;
     align-items: center; justify-content: center;
   }
 
@@ -457,7 +495,7 @@
   .modal-backdrop.show { display: flex; }
   .modal {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 16px; padding: 20px; max-width: 420px; width: 100%;
+    border-radius: 16px; padding: 20px; max-width: 440px; width: 100%;
     text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,0.3);
     max-height: 88vh; overflow-y: auto;
   }
@@ -537,7 +575,6 @@
     { min: 7, name: 'Strategis' }, { min: 9, name: 'Ahli' }, { min: 12, name: 'Master' }
   ];
 
-  // Baca XP dari Modul 5 (cerita.html)
   function readCeritaXP() {
     try {
       const raw = localStorage.getItem(CERITA_STORAGE_KEY);
@@ -546,7 +583,6 @@
     } catch { return 0; }
   }
 
-  // Utilitas Acak Fisher-Yates & Uniform Integer
   const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
   function shuffle(arr) {
     const a = [...arr];
@@ -600,7 +636,6 @@
     'Nilai tingkat keyakinan Anda agar terhindar dari jebakan terlalu percaya diri.'
   ];
 
-  /* ===== BANK SOAL DEDUKSI & STRATEGI ===== */
   const DEDUCTION_QS = [
     { diff: 1, q: 'Semua mamalia bernapas dengan paru-paru. Paus adalah mamalia. Kesimpulan yang pasti benar adalah...', opts: ['Paus hidup di darat', 'Paus bernapas dengan paru-paru', 'Semua yang bernapas paru-paru adalah paus', 'Paus adalah ikan'], ans: 1, bias: 'Salah membalik implikasi (converse error)', h1: 'Periksa kelompok mana yang berada di dalam kelompok lainnya.', h2: 'Paus berada di dalam himpunan mamalia.', exp: 'Silogisme langsung: sifat umum mamalia pasti berlaku pada paus.' },
     { diff: 1, q: 'Rani lebih tinggi dari Budi. Budi lebih tinggi dari Sinta. Siapakah yang paling pendek?', opts: ['Rani', 'Budi', 'Sinta', 'Tidak dapat ditentukan'], ans: 2, bias: 'Terbalik membaca urutan relasi', h1: 'Susun dari tertinggi ke terendah.', h2: 'Rani > Budi > ...', exp: 'Urutan tinggi badan: Rani > Budi > Sinta.' },
@@ -658,42 +693,43 @@
   ];
 
   const WORDS = ['kompas','jendela','kertas','lampu','peta','cangkir','kursi','angin','buku','kunci','jam','pasir','bintang','hujan','batu','pohon','kabut','gelas','benang','pintu','awan','daun','tinta','meja','lemari','sungai','gunung','ombak','perahu','jembatan'];
+  const SHOP_ITEMS = ['Susu','Roti','Kopi','Gula','Teh','Telur','Beras','Minyak','Garam','Sabun','Apel','Keju','Tepung','Madu','Tomat','Jeruk'];
 
-  /* ===== 30 GAME REGISTRY ===== */
+  /* ===== 30 GAME REGISTRY (DIUPGRADE DENGAN MODE AUTO & PENGARUH OTAK) ===== */
   const GAMES = [
-    { id: 'obs_radar', cat: 'observasi', name: 'Radar Anomali', mod: 'observasi', tut: 'Temukan 1 sel dengan simbol berbeda sebelum waktu habis.', benefit: 'Deteksi anomali visual.' },
-    { id: 'obs_track', cat: 'observasi', name: 'Lacak Target', mod: 'observasi', tut: 'Ingat sel yang menyala hijau, lalu klik kembali setelah tertutup.', benefit: 'Pelacakan spasial.' },
-    { id: 'obs_pair', cat: 'observasi', name: 'Cari Pasangan Identik', mod: 'observasi', tut: 'Temukan 2 kartu simbol yang sama persis di papan.', benefit: 'Pencocokan visual cepat.' },
-    { id: 'obs_count', cat: 'observasi', name: 'Hitung Kilat', mod: 'observasi', tut: 'Hitung titik hijau yang tampil sebentar (distribusi acak merata tanpa tumpang tindih).', benefit: 'Subitizing & estimasi.' },
-    { id: 'obs_sym', cat: 'observasi', name: 'Deteksi Simetri', mod: 'observasi', tut: 'Tentukan apakah pola titik di grid simetris kiri-kanan.', benefit: 'Persepsi simetri.' },
-    { id: 'obs_filter', cat: 'observasi', name: 'Filter Visual', mod: 'observasi', tut: 'Pilih hanya angka GENAP di antara pengalih.', benefit: 'Atensi selektif.' },
-    { id: 'obs_size', cat: 'observasi', name: 'Beda Ukuran', mod: 'observasi', tut: 'Ketuk lingkaran yang ukurannya paling besar.', benefit: 'Diskriminasi ukuran.' },
-    { id: 'obs_miss', cat: 'observasi', name: 'Jejak Hilang', mod: 'observasi', tut: 'Amati semua ikon di Fase 1. Di Fase 2, tepat 1 ikon hilang & sisanya diacak. Pilih ikon yang hilang.', benefit: 'Memori ikonik visual.' },
+    { id: 'obs_radar', cat: 'observasi', name: 'Radar Anomali', mod: 'observasi', auto: true, tut: 'Temukan 1 sel simbol berbeda. Grid membesar 3×3 → 4×4 → 5×5.', benefit: 'Deteksi anomali & pemindaian visual cepat (korteks parietal).' },
+    { id: 'obs_track', cat: 'observasi', name: 'Lacak Target', mod: 'observasi', auto: false, tut: 'Ingat sel yang menyala hijau, lalu klik kembali setelah tertutup.', benefit: 'Pelacakan spasial & atensi terbagi.' },
+    { id: 'obs_pair', cat: 'observasi', name: 'Cari Pasangan Identik', mod: 'observasi', auto: true, tut: 'Temukan 2 kartu simbol yang sama persis di papan.', benefit: 'Pencocokan visual & kecepatan persepsi.' },
+    { id: 'obs_count', cat: 'observasi', name: 'Hitung Kilat', mod: 'observasi', auto: true, tut: 'Hitung titik hijau yang tampil sebentar (acak merata tanpa tumpang tindih).', benefit: 'Subitizing & estimasi kuantitatif cepat.' },
+    { id: 'obs_sym', cat: 'observasi', name: 'Deteksi Simetri', mod: 'observasi', auto: true, tut: 'Tentukan apakah pola titik di grid simetris terhadap garis tengah.', benefit: 'Persepsi spasial & pemrosesan simetri.' },
+    { id: 'obs_filter', cat: 'observasi', name: 'Filter Visual', mod: 'observasi', auto: true, tut: 'Pilih SEMUA angka sesuai aturan aktif (Genap / Ganjil / Kelipatan 3) tanpa salah.', benefit: 'Atensi selektif & kontrol distraktor.' },
+    { id: 'obs_size', cat: 'observasi', name: 'Beda Ukuran', mod: 'observasi', auto: true, tut: 'Ketuk lingkaran PALING BESAR. Selisih ukuran makin tipis di level tinggi.', benefit: 'Diskriminasi visual halus (korteks oksipital).' },
+    { id: 'obs_miss', cat: 'observasi', name: 'Jejak Hilang', mod: 'observasi', auto: false, tut: 'Amati ikon di Fase 1. Di Fase 2, tepat 1 ikon hilang & sisanya diacak.', benefit: 'Memori ikonik visual.' },
 
-    { id: 'ing_trail', cat: 'ingatan', name: 'Jejak Memori', mod: 'ingatan', tut: 'Ulangi urutan petak yang menyala satu per satu.', benefit: 'Memori kerja spasial.' },
-    { id: 'ing_nback', cat: 'ingatan', name: 'N-Back Klasik (2-Back)', mod: 'ingatan', tut: 'Pilih "Sama" jika huruf saat ini sama dengan 2 langkah sebelumnya (rasio seimbang ~35% cocok).', benefit: 'Pembaruan memori kerja.' },
-    { id: 'ing_rev', cat: 'ingatan', name: 'Urutan Terbalik', mod: 'ingatan', tut: 'Ketik ulang deret angka secara terbalik dari belakang.', benefit: 'Manipulasi memori kerja.' },
-    { id: 'ing_match', cat: 'ingatan', name: 'Pasangan Kartu', mod: 'ingatan', tut: 'Balik 2 kartu untuk menemukan semua pasangan angka.', benefit: 'Memori lokasi.' },
-    { id: 'ing_shop', cat: 'ingatan', name: 'Daftar Belanja Kilat', mod: 'ingatan', tut: 'Hafalkan item belanja lalu pilih item yang TIDAK ada di daftar.', benefit: 'Retensi episodik.' },
-    { id: 'ing_poscol', cat: 'ingatan', name: 'Posisi & Warna', mod: 'ingatan', tut: 'Ingat pasangan posisi dan warna lalu jawab pertanyaan.', benefit: 'Binding fitur visual.' },
-    { id: 'ing_nummiss', cat: 'ingatan', name: 'Angka Hilang', mod: 'ingatan', tut: 'Temukan satu angka yang hilang dari deret acak.', benefit: 'Kelengkapan sekuensial.' },
-    { id: 'ing_chain', cat: 'ingatan', name: 'Rantai Kata', mod: 'ingatan', tut: 'Hafalkan urutan 3 kata lalu pilih kata di posisi yang diminta.', benefit: 'Memori verbal berurutan.' },
+    { id: 'ing_trail', cat: 'ingatan', name: 'Jejak Memori', mod: 'ingatan', auto: false, tut: 'Ulangi urutan petak yang menyala. Grid membesar 2×2 → 3×3 → 4×4.', benefit: 'Memori kerja visuospasial (dorsolateral PFC).' },
+    { id: 'ing_nback', cat: 'ingatan', name: 'N-Back Klasik', mod: 'ingatan', auto: true, tut: 'Tentukan apakah huruf saat ini sama dengan N langkah sebelumnya.', benefit: 'Pembaruan memori kerja (working memory updating).' },
+    { id: 'ing_rev', cat: 'ingatan', name: 'Urutan Terbalik', mod: 'ingatan', auto: false, tut: 'Ketik ulang deret angka secara terbalik dari belakang.', benefit: 'Manipulasi aktif memori kerja.' },
+    { id: 'ing_match', cat: 'ingatan', name: 'Pasangan Kartu', mod: 'ingatan', auto: false, tut: 'Balik 2 kartu untuk menemukan semua pasangan. Grid 2×2 → 4×3 → 4×4.', benefit: 'Memori lokasi & asosiasi spasial.' },
+    { id: 'ing_shop', cat: 'ingatan', name: 'Daftar Belanja Kilat', mod: 'ingatan', auto: true, tut: 'Hafalkan item belanja (3 → 5 → 7 item) lalu pilih yang TIDAK ada.', benefit: 'Retensi episodik & pengecekan cepat.' },
+    { id: 'ing_poscol', cat: 'ingatan', name: 'Posisi & Warna', mod: 'ingatan', auto: true, tut: 'Ingat pasangan posisi & warna di grid 3–6 kotak, lalu jawab warna di posisi target.', benefit: 'Binding fitur visual (feature binding).' },
+    { id: 'ing_nummiss', cat: 'ingatan', name: 'Angka Hilang', mod: 'ingatan', auto: true, tut: 'Temukan 1 angka yang hilang dari deret acak (1–7 / 1–10 / 1–15).', benefit: 'Kelengkapan sekuensial & pemindaian memori.' },
+    { id: 'ing_chain', cat: 'ingatan', name: 'Rantai Kata', mod: 'ingatan', auto: true, tut: 'Hafalkan urutan 3–5 kata lalu pilih kata pada posisi yang diminta.', benefit: 'Memori verbal berurutan.' },
 
-    { id: 'str_grid5', cat: 'strategi', name: 'Catur Wilayah 5x5', mod: 'strategi', tut: 'Pilih petak dengan total nilai tetangga ortogonal tertinggi.', benefit: 'Evaluasi ruang taktis.' },
-    { id: 'str_nim', cat: 'strategi', name: 'Koin Terakhir (Nim)', mod: 'strategi', tut: 'Ambil 1–3 koin tiap giliran; paksa AI mengambil koin terakhir.', benefit: 'Penalaran mundur.' },
-    { id: 'str_path', cat: 'strategi', name: 'Tebak Jalur', mod: 'strategi', tut: 'Tentukan arah akhir setelah mengikuti instruksi belokan.', benefit: 'Simulasi mental.' },
-    { id: 'str_scale', cat: 'strategi', name: 'Timbangan Logika', mod: 'strategi', tut: 'Tentukan beban terberat dari 2 perbandingan acak.', benefit: 'Inferensi transitif.' },
-    { id: 'str_logic', cat: 'strategi', name: 'Gerbang Logika', mod: 'strategi', tut: 'Hitung keluaran gerbang AND, OR, atau XOR.', benefit: 'Logika formal.' },
-    { id: 'str_short', cat: 'strategi', name: 'Jalur Terpendek', mod: 'strategi', tut: 'Pilih rute dengan total biaya terkecil.', benefit: 'Optimisasi taktis.' },
-    { id: 'str_block', cat: 'strategi', name: 'Blokade Langkah', mod: 'strategi', tut: 'Pasang 1 penghalang di papan untuk memotong jalur target ke kanan.', benefit: 'Antisipasi lawan.' },
+    { id: 'str_grid5', cat: 'strategi', name: 'Catur Wilayah', mod: 'strategi', auto: false, tut: 'Pilih petak dengan total nilai tetangga ortogonal (atas/bawah/kiri/kanan) tertinggi.', benefit: 'Evaluasi ruang taktis & kalkulasi cepat.' },
+    { id: 'str_nim', cat: 'strategi', name: 'Koin Terakhir (Nim)', mod: 'strategi', auto: false, tut: 'Ambil 1–3 koin tiap giliran; paksa AI mengambil koin terakhir.', benefit: 'Penalaran mundur (backward induction).' },
+    { id: 'str_path', cat: 'strategi', name: 'Tebak Jalur', mod: 'strategi', auto: true, tut: 'Tentukan arah akhir setelah mengikuti instruksi belokan.', benefit: 'Simulasi mental & rotasi arah.' },
+    { id: 'str_scale', cat: 'strategi', name: 'Timbangan Logika', mod: 'strategi', auto: false, tut: 'Amati 2 neraca visual yang miring, lalu simpulkan benda paling berat.', benefit: 'Inferensi transitif visual.' },
+    { id: 'str_logic', cat: 'strategi', name: 'Gerbang Logika', mod: 'strategi', auto: true, tut: 'Hitung keluaran gerbang AND, OR, XOR, atau NAND.', benefit: 'Logika formal & evaluasi kondisi.' },
+    { id: 'str_short', cat: 'strategi', name: 'Jalur Terpendek', mod: 'strategi', auto: false, tut: 'Pilih rute dengan total biaya terkecil dari graf jalur visual A→D.', benefit: 'Optimisasi taktis & perencanaan rute.' },
+    { id: 'str_block', cat: 'strategi', name: 'Blokade Langkah', mod: 'strategi', auto: false, tut: 'Klik petak kosong pada papan 5×5 untuk memblokir jalur target ke kanan.', benefit: 'Antisipasi gerak lawan.' },
 
-    { id: 'ref_gonogo', cat: 'refleks', name: 'Kilat Sinyal (Go/No-Go)', mod: 'observasi', tut: 'Ketuk secepatnya saat HIJAU; tahan respons saat MERAH.', benefit: 'Inhibisi respons.' },
-    { id: 'ref_stroop', cat: 'refleks', name: 'Efek Stroop', mod: 'observasi', tut: 'Pilih WARNA TINTA teks, bukan arti kata yang tertulis.', benefit: 'Kontrol konflik kognitif.' },
-    { id: 'ref_flank', cat: 'refleks', name: 'Arah Panah (Flanker)', mod: 'observasi', tut: 'Pilih arah panah yang berada tepat di TENGAH.', benefit: 'Pemfokusan atensi.' },
-    { id: 'ref_oddeven', cat: 'refleks', name: 'Ganjil Genap Cepat', mod: 'deduksi', tut: 'Klasifikasikan angka yang muncul sebagai Ganjil atau Genap.', benefit: 'Kecepatan pemrosesan.' },
-    { id: 'ref_target', cat: 'refleks', name: 'Hentikan di Target', mod: 'observasi', tut: 'Tekan Hentikan tepat saat angka mencapai target.', benefit: 'Timing & kontrol impuls.' },
-    { id: 'ref_switch', cat: 'refleks', name: 'Tukar Aturan', mod: 'strategi', tut: 'Ikuti aturan aktif (PARITAS atau BESAR/KECIL) tiap ronde.', benefit: 'Fleksibilitas kognitif.' },
-    { id: 'ref_rhythm', cat: 'refleks', name: 'Ketuk Berirama', mod: 'observasi', tut: 'Ketuk stabil mengikuti interval 1 detik sebanyak 4 kali.', benefit: 'Persepsi waktu internal.' }
+    { id: 'ref_gonogo', cat: 'refleks', name: 'Kilat Sinyal (Go/No-Go)', mod: 'observasi', auto: true, tut: 'Ketuk secepatnya saat HIJAU; tahan respons saat MERAH.', benefit: 'Inhibisi respons impulsif.' },
+    { id: 'ref_stroop', cat: 'refleks', name: 'Efek Stroop', mod: 'observasi', auto: true, tut: 'Pilih WARNA TINTA teks, bukan arti kata yang tertulis.', benefit: 'Kontrol konflik kognitif (ACC).' },
+    { id: 'ref_flank', cat: 'refleks', name: 'Arah Panah (Flanker)', mod: 'observasi', auto: true, tut: 'Pilih arah panah TENGAH; abaikan panah pengalih di kiri/kanan.', benefit: 'Pemfokusan atensi & supresi distraktor.' },
+    { id: 'ref_oddeven', cat: 'refleks', name: 'Ganjil Genap Cepat', mod: 'deduksi', auto: true, tut: 'Klasifikasikan angka sebagai Ganjil atau Genap secepat mungkin.', benefit: 'Kecepatan pemrosesan numerik.' },
+    { id: 'ref_target', cat: 'refleks', name: 'Hentikan di Target', mod: 'observasi', auto: false, tut: 'Tekan Hentikan tepat saat angka mencapai target.', benefit: 'Timing & kontrol motorik.' },
+    { id: 'ref_switch', cat: 'refleks', name: 'Tukar Aturan', mod: 'strategi', auto: true, tut: 'Ikuti aturan aktif (PARITAS atau BESAR/KECIL) tiap ronde.', benefit: 'Fleksibilitas kognitif (task switching).' },
+    { id: 'ref_rhythm', cat: 'refleks', name: 'Ketuk Berirama', mod: 'observasi', auto: false, tut: 'Ketuk 4 kali tepat mengikuti denyut metronom. Asal klik akan gagal!', benefit: 'Persepsi waktu internal & sinkronisasi motorik.' }
   ];
 
   function gameThumbSVG(g, idx) {
@@ -814,10 +850,11 @@
       o.connect(g); g.connect(ctx.destination);
       if (type === 'ok') { o.frequency.setValueAtTime(523, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(659, ctx.currentTime + 0.1); }
       else if (type === 'bad') { o.frequency.setValueAtTime(220, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(170, ctx.currentTime + 0.15); }
+      else if (type === 'tick') { o.frequency.setValueAtTime(620, ctx.currentTime); }
       else if (type === 'click') { o.frequency.setValueAtTime(380, ctx.currentTime); }
       else { o.frequency.setValueAtTime(440, ctx.currentTime); o.frequency.setValueAtTime(659, ctx.currentTime + 0.14); }
-      g.gain.setValueAtTime(0.07, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
-      o.start(); o.stop(ctx.currentTime + 0.24);
+      g.gain.setValueAtTime(0.07, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (type === 'tick' ? 0.08 : 0.22));
+      o.start(); o.stop(ctx.currentTime + (type === 'tick' ? 0.09 : 0.24));
     } catch {}
   }
 
@@ -1170,16 +1207,23 @@
     enterFocus(title, () => session ? finishSession() : openModuleMenu(modId), { meta, onPause: session ? toggleSessionPause : undefined, paused: session ? session.paused : false });
   }
 
-  function afterHtml(modId, label, acc, xp, gameId) {
+  function afterHtml(modId, label, acc, xp, gameId, benefit = '') {
     const { lesson, adaptiveMsg } = recordResult(modId, label, acc, xp, gameId);
     return `
-      <div class="feedback info mt-2"><strong>Selesai!</strong> Akurasi ${acc}% · <strong>+${xp} XP</strong><br><span><em>Pelajaran singkat:</em> ${lesson}</span>${adaptiveMsg ? `<div class="mt-1"><strong>${adaptiveMsg}</strong></div>` : ''}</div>
-      <div class="row mt-2">${session ? `<button class="btn btn-primary btn-block" id="nextSes">Lanjut Sesi</button>` : `<button class="btn btn-primary" id="exRetry">Ulangi</button><button class="btn btn-secondary" id="exDone">Selesai</button>`}</div>
+      <div class="feedback info mt-2">
+        <strong>Selesai!</strong> Akurasi ${acc}% · <strong>+${xp} XP</strong>
+        ${benefit ? `<div class="mt-1" style="font-size:0.82rem"><strong>Pengaruh ke otak:</strong> ${benefit}</div>` : ''}
+        <div class="mt-1" style="font-size:0.82rem"><em>Pelajaran singkat:</em> ${lesson}</div>
+        ${adaptiveMsg ? `<div class="mt-1"><strong>${adaptiveMsg}</strong></div>` : ''}
+      </div>
+      <div class="row mt-2">
+        ${session ? `<button class="btn btn-primary btn-block" id="nextSes">Lanjut Sesi</button>` : `<button class="btn btn-primary" id="exNext">Lanjut</button><button class="btn btn-secondary" id="exDone">Selesai</button>`}
+      </div>
     `;
   }
   function bindAfter(modId, exId, isArena, diff = 1) {
     const n = document.getElementById('nextSes'); if (n) n.onclick = () => { session.idx += 1; runNextSessionTask(); };
-    const r = document.getElementById('exRetry'); if (r) r.onclick = () => isArena ? openGame(exId, diff) : launchExercise(exId);
+    const r = document.getElementById('exNext'); if (r) r.onclick = () => isArena ? openGame(exId, diff) : launchExercise(exId);
     const d = document.getElementById('exDone'); if (d) d.onclick = () => isArena ? navigate('arena') : openModuleMenu(modId);
   }
 
@@ -1377,115 +1421,143 @@
     };
   }
 
-  /* ===== ARENA 30 GAMES ===== */
+  /* ===== ARENA 30 GAMES (UPGRADE MAXIMAL) ===== */
   function renderArena() {
     const cats = [{ id: 'all', label: 'Semua (30)' }, { id: 'observasi', label: 'Observasi (8)' }, { id: 'ingatan', label: 'Ingatan (8)' }, { id: 'strategi', label: 'Strategi (7)' }, { id: 'refleks', label: 'Refleks & Fokus (7)' }];
     const list = arenaFilter === 'all' ? GAMES : GAMES.filter(g => g.cat === arenaFilter);
     appEl().innerHTML = `
       <h1 class="mb-1">Arena 30 Game</h1>
+      <p class="muted mb-1">Skala kesulitan (Mudah / Sedang / Sulit) kini memengaruhi ukuran grid, jumlah item, kecepatan, dan ketelitian.</p>
       <div class="filter-bar">${cats.map(c => `<button class="filter-chip ${arenaFilter === c.id ? 'active' : ''}" data-f="${c.id}">${c.label}</button>`).join('')}</div>
-      <div class="game-grid">${list.map((g,i)=>`<div class="game-card"><div class="game-thumb">${gameThumbSVG(g,i)}</div><div class="game-body"><div class="row-between"><span class="pill" style="text-transform:capitalize">${g.cat}</span><span class="muted" style="font-size:0.74rem">Rekor: ${state.gameRecords[g.id]||0}</span></div><div class="mod-title">${g.name}</div><div class="game-actions"><button class="btn btn-secondary btn-sm" data-tut="${g.id}">Tutorial</button><button class="btn btn-primary btn-sm" data-play="${g.id}">Mainkan</button></div></div></div>`).join('')}</div>
+      <div class="game-grid">${list.map((g,i)=>`<div class="game-card"><div class="game-thumb">${gameThumbSVG(g,i)}</div><div class="game-body"><div class="row-between"><span class="pill" style="text-transform:capitalize">${g.cat}</span><span class="muted" style="font-size:0.74rem">Rekor: ${state.gameRecords[g.id]||0}</span></div><div class="mod-title">${g.name}</div><div class="muted" style="font-size:0.76rem">${g.benefit}</div><div class="game-actions"><button class="btn btn-secondary btn-sm" data-tut="${g.id}">Cara Main</button><button class="btn btn-primary btn-sm" data-play="${g.id}">Mainkan</button></div></div></div>`).join('')}</div>
     `;
     appEl().querySelectorAll('[data-f]').forEach(b => b.onclick = () => { arenaFilter = b.dataset.f; renderArena(); });
-    appEl().querySelectorAll('[data-tut]').forEach(b => b.onclick = () => { const g = GAMES.find(x => x.id === b.dataset.tut); showModal(`<h3>${g.name}</h3><p class="lead">${g.tut}</p><p><strong>Manfaat:</strong> ${g.benefit}</p><button class="btn btn-primary btn-block mt-2" onclick="document.getElementById('modalBackdrop').classList.remove('show')">Mengerti</button>`); });
+    appEl().querySelectorAll('[data-tut]').forEach(b => b.onclick = () => { const g = GAMES.find(x => x.id === b.dataset.tut); showModal(`<h3>${g.name}</h3><p class="lead">${g.tut}</p><div class="card-muted mt-1" style="text-align:left;font-size:0.86rem"><strong>Pengaruh ke Otak:</strong> ${g.benefit}<br><strong>Alur:</strong> ${g.auto ? 'Otomatis lanjut ke ronde berikutnya setelah dijawab.' : 'Menampilkan ringkasan & pilihan Lanjut / Selesai.'}</div><button class="btn btn-primary btn-block mt-2" onclick="document.getElementById('modalBackdrop').classList.remove('show')">Mengerti</button>`); });
     appEl().querySelectorAll('[data-play]').forEach(b => b.onclick = () => openGame(b.dataset.play, 1));
   }
 
   function openGame(gameId, diff = 1) {
     if (activeCleanup) { activeCleanup(); activeCleanup = null; }
     const g = GAMES.find(x => x.id === gameId);
-    const mult = diff === 1 ? 1 : diff === 2 ? 1.4 : 1.8;
-    enterFocus(g.name, () => navigate('arena'), { meta: `Lv.${diff}` });
+    const mult = diff === 1 ? 1 : diff === 2 ? 1.5 : 2.1;
+    const diffName = diff === 1 ? 'Mudah' : diff === 2 ? 'Sedang' : 'Sulit';
+    enterFocus(g.name, () => navigate('arena'), { meta: diffName });
 
     appEl().innerHTML = `
-      <div class="row mb-1">
-        <button class="btn btn-sm ${diff===1?'btn-primary':'btn-secondary'}" data-gd="1">Mudah</button>
-        <button class="btn btn-sm ${diff===2?'btn-primary':'btn-secondary'}" data-gd="2">Sedang</button>
-        <button class="btn btn-sm ${diff===3?'btn-primary':'btn-secondary'}" data-gd="3">Sulit</button>
+      <div class="row-between mb-1">
+        <div class="row" style="gap:6px">
+          <button class="btn btn-sm ${diff===1?'btn-primary':'btn-secondary'}" data-gd="1">Mudah</button>
+          <button class="btn btn-sm ${diff===2?'btn-primary':'btn-secondary'}" data-gd="2">Sedang</button>
+          <button class="btn btn-sm ${diff===3?'btn-primary':'btn-secondary'}" data-gd="3">Sulit</button>
+        </div>
+        ${g.auto ? `<span class="pill pill-accent">Auto-lanjut</span>` : ''}
       </div>
-      <div class="card"><div class="arena-box" id="arenaBox"></div><div id="arenaRes"></div></div>
+      <div class="card">
+        <div class="arena-box" id="arenaBox"></div>
+        <div id="arenaRes"></div>
+      </div>
     `;
     appEl().querySelectorAll('[data-gd]').forEach(b => b.onclick = () => openGame(gameId, Number(b.dataset.gd)));
 
     const box = document.getElementById('arenaBox');
     let ended = false;
-    const finish = (ok, info = '') => {
+
+    const finish = (ok, info = '', overrideAuto = null) => {
       if (ended) return; ended = true;
       playTone(ok ? 'ok' : 'bad');
       const xp = ok ? Math.round(20 * mult) : 5;
-      document.getElementById('arenaRes').innerHTML = `${info ? `<div class="feedback ${ok?'ok':'bad'}">${info}</div>` : ''}${afterHtml(g.mod, g.name, ok ? 100 : 0, xp, g.id)}`;
-      bindAfter(g.mod, g.id, true, diff);
+      const shouldAuto = overrideAuto !== null ? overrideAuto : g.auto;
+
+      if (shouldAuto) {
+        const { adaptiveMsg } = recordResult(g.mod, g.name, ok ? 100 : 0, xp, g.id);
+        document.getElementById('arenaRes').innerHTML = `
+          <div class="feedback ${ok?'ok':'bad'} mt-2">
+            <strong>${ok ? 'Benar!' : 'Kurang tepat.'}</strong> ${info} · <strong>+${xp} XP</strong>
+            ${adaptiveMsg ? `<div class="mt-1">${adaptiveMsg}</div>` : ''}
+            <div class="muted mt-1" style="font-size:0.78rem">Lanjut otomatis...</div>
+          </div>
+          <div class="row mt-1" style="justify-content:center">
+            <button class="btn btn-secondary btn-sm" id="exDoneAuto">Selesai</button>
+          </div>
+        `;
+        const tm = setTimeout(() => openGame(gameId, diff), ok ? 850 : 1400);
+        activeCleanup = () => clearTimeout(tm);
+        document.getElementById('exDoneAuto').onclick = () => { clearTimeout(tm); navigate('arena'); };
+      } else {
+        document.getElementById('arenaRes').innerHTML = `
+          ${info ? `<div class="feedback ${ok?'ok':'bad'}"><strong>${ok ? 'Tepat!' : 'Belum tepat.'}</strong> ${info}</div>` : ''}
+          ${afterHtml(g.mod, g.name, ok ? 100 : 0, xp, g.id, g.benefit)}
+        `;
+        bindAfter(g.mod, g.id, true, diff);
+      }
     };
 
+    /* ===== OBSERVASI ===== */
     if (gameId === 'obs_miss') {
-      const iconPool = shuffle(['★','●','■','▲','◆','♥','♣','♠','☀','☂','✿','♪']);
-      const total = diff === 1 ? 4 : diff === 2 ? 5 : 6;
+      const iconPool = shuffle(['★','●','■','▲','◆','♥','♣','♠','☀','☂','✿','♪','☾','⚡']);
+      const total = diff === 1 ? 4 : diff === 2 ? 6 : 8;
+      const cols = total <= 4 ? 2 : total <= 6 ? 3 : 4;
       const shown = iconPool.slice(0, total);
       const missing = shown[randInt(0, total - 1)];
-      const distractors = iconPool.slice(total, total + 3);
+      const distractors = iconPool.slice(total, total + (diff === 1 ? 3 : 5));
       const options = shuffle([missing, ...distractors]);
-      const viewMs = diff === 1 ? 3500 : diff === 2 ? 2500 : 1800;
+      const viewMs = diff === 1 ? 3400 : diff === 2 ? 2600 : 2000;
 
-      box.innerHTML = `<p><strong>Fase 1:</strong> Amati semua ${total} ikon!</p><div class="spot-grid" style="grid-template-columns:repeat(${Math.min(3,total)},1fr);max-width:240px">${shown.map(ic=>`<div class="spot-cell" style="font-size:1.5rem">${ic}</div>`).join('')}</div>`;
+      box.innerHTML = `<p><strong>Fase 1:</strong> Amati semua <strong>${total} ikon</strong>!</p><div class="spot-grid" style="grid-template-columns:repeat(${cols},1fr);max-width:290px">${shown.map(ic=>`<div class="spot-cell" style="font-size:1.5rem">${ic}</div>`).join('')}</div>`;
       const tm1 = setTimeout(() => {
         box.innerHTML = `<p class="muted">Mengacak posisi...</p>`;
         const tm2 = setTimeout(() => {
           const remaining = shuffle(shown.filter(x => x !== missing));
-          box.innerHTML = `<p><strong>Fase 2:</strong> Satu ikon telah hilang & sisanya diacak.</p><div class="spot-grid" style="grid-template-columns:repeat(${Math.min(3,remaining.length)},1fr);max-width:240px">${remaining.map(ic=>`<div class="spot-cell" style="font-size:1.5rem">${ic}</div>`).join('')}</div><p class="mt-1">Pilih ikon yang hilang:</p><div class="row" style="justify-content:center">${options.map(op=>`<button class="btn btn-secondary" data-m="${op}" style="font-size:1.35rem;min-width:56px">${op}</button>`).join('')}</div>`;
+          box.innerHTML = `<p><strong>Fase 2:</strong> 1 ikon hilang &amp; sisanya diacak.</p><div class="spot-grid" style="grid-template-columns:repeat(${cols},1fr);max-width:290px">${remaining.map(ic=>`<div class="spot-cell" style="font-size:1.5rem">${ic}</div>`).join('')}</div><p class="mt-1">Pilih ikon yang hilang:</p><div class="row" style="justify-content:center">${options.map(op=>`<button class="btn btn-secondary" data-m="${op}" style="font-size:1.35rem;min-width:54px">${op}</button>`).join('')}</div>`;
           box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => finish(b.dataset.m === missing, `Ikon yang hilang: ${missing}`));
-        }, 500);
+        }, 450);
         activeCleanup = () => clearTimeout(tm2);
       }, viewMs);
       activeCleanup = () => clearTimeout(tm1);
     }
 
     else if (gameId === 'obs_count') {
-      const range = diff === 1 ? [4, 8] : diff === 2 ? [6, 11] : [8, 14];
+      const range = diff === 1 ? [4, 8] : diff === 2 ? [7, 13] : [11, 18];
       const count = randInt(range[0], range[1]);
       const pts = [];
       let guard = 0;
-      while (pts.length < count && guard < 500) {
+      while (pts.length < count && guard < 800) {
         guard++;
-        const x = randInt(22, 258), y = randInt(22, 138);
-        if (pts.every(p => Math.hypot(p.x - x, p.y - y) >= 26)) pts.push({ x, y });
+        const x = randInt(18, 262), y = randInt(18, 142);
+        if (pts.every(p => Math.hypot(p.x - x, p.y - y) >= (diff === 3 ? 20 : 25))) pts.push({ x, y });
       }
       const actual = pts.length;
-      box.innerHTML = `<p>Hitung semua titik hijau!</p><svg viewBox="0 0 280 160" style="width:100%;max-width:300px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border)">${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="8" fill="var(--accent)"/>`).join('')}</svg>`;
+      box.innerHTML = `<p>Hitung semua titik hijau!</p><svg viewBox="0 0 280 160" style="width:100%;max-width:300px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border)">${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="${diff===3?6:8}" fill="var(--accent)"/>`).join('')}</svg>`;
       const tm = setTimeout(() => {
-        const opts = shuffle([actual, ...shuffle([actual-2, actual-1, actual+1, actual+2].filter(v=>v>=1)).slice(0,3)]);
-        box.innerHTML = `<p>Berapa jumlah titik tadi? (Rentang ${range[0]}–${range[1]})</p><div class="row" style="justify-content:center">${opts.map(v=>`<button class="btn btn-secondary" data-c="${v}" style="min-width:60px">${v}</button>`).join('')}</div>`;
+        const opts = shuffle([actual, ...shuffle([actual-3, actual-2, actual-1, actual+1, actual+2, actual+3].filter(v=>v>=1)).slice(0,3)]);
+        box.innerHTML = `<p>Berapa jumlah titik tadi?</p><div class="row" style="justify-content:center">${opts.map(v=>`<button class="btn btn-secondary" data-c="${v}" style="min-width:60px">${v}</button>`).join('')}</div>`;
         box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => finish(Number(b.dataset.c) === actual, `Jumlah sebenarnya: ${actual} titik.`));
-      }, diff === 1 ? 1500 : diff === 2 ? 1200 : 950);
+      }, diff === 1 ? 1600 : diff === 2 ? 1300 : 1000);
       activeCleanup = () => clearTimeout(tm);
     }
 
-    else if (gameId === 'ing_nback') {
-      const letters = ['A','B','C','D','E'];
-      const n1 = letters[randInt(0,4)], n2 = letters[randInt(0,4)];
-      const isMatch = Math.random() < 0.35;
-      const n3 = isMatch ? n1 : shuffle(letters.filter(x => x !== n1))[0];
-      box.innerHTML = `<p>2-Back: <strong>${n1}</strong> → <strong>${n2}</strong> → <strong>${n3}</strong></p><p class="muted">Apakah huruf ke-3 sama dengan 2 langkah sebelumnya?</p><div class="row"><button class="btn btn-primary" id="nbY">Sama</button><button class="btn btn-secondary" id="nbN">Beda</button></div>`;
-      document.getElementById('nbY').onclick = () => finish(isMatch, isMatch ? `Benar, ${n3} = ${n1}.` : `Beda, ${n3} ≠ ${n1}.`);
-      document.getElementById('nbN').onclick = () => finish(!isMatch, !isMatch ? `Benar, ${n3} ≠ ${n1}.` : `Sebenarnya sama (${n3} = ${n1}).`);
+    else if (gameId === 'obs_radar') {
+      const side = diff === 1 ? 3 : diff === 2 ? 4 : 5;
+      const sz = side * side;
+      const target = randInt(0, sz - 1);
+      const pairs = diff === 1 ? ['●', '◆'] : diff === 2 ? ['O', 'Q'] : ['E', 'F'];
+      box.innerHTML = `<p>Klik 1 sel berbeda (Grid ${side}×${side}):</p><div class="spot-grid" style="grid-template-columns:repeat(${side},1fr);max-width:${side===5?'320px':'260px'}">${Array.from({length:sz}).map((_,i)=>`<button class="spot-cell" data-k="${i}">${i===target?pairs[1]:pairs[0]}</button>`).join('')}</div>`;
+      box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => finish(Number(b.dataset.k) === target, `Sel berbeda ada di posisi ${target+1}.`));
     }
 
-    else if (gameId === 'obs_radar') {
-      const sz = diff === 1 ? 9 : diff === 2 ? 12 : 16; const target = randInt(0, sz - 1);
-      box.innerHTML = `<p>Klik 1 sel berbeda:</p><div class="spot-grid" style="grid-template-columns:repeat(${sz===9?3:4},1fr)">${Array.from({length:sz}).map((_,i)=>`<button class="spot-cell" data-k="${i}">${i===target?'◆':'●'}</button>`).join('')}</div>`;
-      box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => finish(Number(b.dataset.k) === target));
-    }
     else if (gameId === 'obs_track') {
-      const sz = 9;
-      const targetCount = diff === 1 ? 1 : 2;
+      const sz = diff === 1 ? 9 : diff === 2 ? 12 : 16;
+      const cols = diff === 1 ? 3 : 4;
+      const targetCount = diff === 1 ? 2 : diff === 2 ? 3 : 4;
       const targets = shuffle(Array.from({ length: sz }, (_, i) => i)).slice(0, targetCount);
       const picked = new Set();
 
       box.innerHTML = `
         <p><strong>Amati ${targetCount} titik hijau</strong> yang menyala:</p>
-        <div class="track-grid" id="tg">
+        <div class="spot-grid" style="grid-template-columns:repeat(${cols},1fr);max-width:300px">
           ${Array.from({ length: sz }).map((_, i) => `
-            <button class="track-dot-btn ${targets.includes(i) ? 'target-lit' : ''}" data-k="${i}" aria-label="Titik ${i + 1}">
-              <span class="track-dot"></span>
+            <button class="track-dot-btn ${targets.includes(i) ? 'target-lit' : ''}" data-k="${i}">
+              <span class="track-dot" style="width:26px;height:26px"></span>
             </button>
           `).join('')}
         </div>
@@ -1506,25 +1578,30 @@
             b.style.background = isHit ? 'var(--success-soft)' : 'var(--danger-soft)';
             b.querySelector('.track-dot').style.opacity = '1';
             b.querySelector('.track-dot').style.background = isHit ? 'var(--success)' : 'var(--danger)';
-            if (!isHit) return finish(false, `Titik yang benar ada di posisi ${targets.map(t => t + 1).join(' & ')}.`);
-            if (picked.size === targetCount) finish(true, 'Pelacakan tepat!');
+            if (!isHit) return finish(false, `Titik yang benar ada di posisi ${targets.map(t => t + 1).join(', ')}.`);
+            if (picked.size === targetCount) finish(true, `Berhasil melacak ${targetCount} titik!`);
           };
         });
-      }, diff === 1 ? 1600 : diff === 2 ? 1300 : 1000);
+      }, diff === 1 ? 1700 : diff === 2 ? 1300 : 1000);
       activeCleanup = () => clearTimeout(tm);
     }
+
     else if (gameId === 'obs_pair') {
-      const sym = shuffle(['A','B','C','D','E','F','G','H']); const target = sym[0];
-      const arr = shuffle([...sym.slice(0, 5), target]); let picks = [];
-      box.innerHTML = `<p>Pilih 2 kartu dengan huruf sama:</p><div class="spot-grid" style="grid-template-columns:repeat(3,1fr)">${arr.map((s,i)=>`<button class="spot-cell" data-k="${i}">${s}</button>`).join('')}</div>`;
+      const sym = shuffle(['A','B','C','D','E','F','G','H','J','K','M','P']);
+      const target = sym[0];
+      const total = diff === 1 ? 6 : diff === 2 ? 9 : 12;
+      const arr = shuffle([...sym.slice(0, total - 1), target]);
+      let picks = [];
+      box.innerHTML = `<p>Pilih 2 kartu dengan huruf sama:</p><div class="spot-grid" style="grid-template-columns:repeat(${total<=6?3:4},1fr)">${arr.map((s,i)=>`<button class="spot-cell" data-k="${i}">${s}</button>`).join('')}</div>`;
       box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
         if (picks.includes(b.dataset.k)) return; b.classList.add('lit'); picks.push(b.dataset.k);
-        if (picks.length === 2) finish(arr[picks[0]] === arr[picks[1]]);
+        if (picks.length === 2) finish(arr[picks[0]] === arr[picks[1]], `Pasangannya adalah huruf ${target}.`);
       });
     }
+
     else if (gameId === 'obs_sym') {
       const isSym = Math.random() > 0.5;
-      const rows = 3;
+      const rows = diff === 1 ? 3 : diff === 2 ? 4 : 5;
       const leftHalf = Array.from({ length: rows }, () => [randInt(0, 1), randInt(0, 1)]);
       if (leftHalf.flat().every(v => v === 0)) leftHalf[0][0] = 1;
       const rightHalf = leftHalf.map(r => [...r].reverse());
@@ -1533,209 +1610,431 @@
         const cc = randInt(0, 1);
         rightHalf[rr][cc] = rightHalf[rr][cc] ? 0 : 1;
       }
-
       box.innerHTML = `
-        <p>Apakah sisi kiri dan kanan <strong>simetris terhadap garis tengah</strong>?</p>
+        <p>Apakah sisi kiri dan kanan <strong>simetris</strong>?</p>
         <div class="sym-wrap">
-          <div class="sym-half">
-            ${leftHalf.flat().map(v => `<div class="sym-cell ${v ? 'on' : ''}"></div>`).join('')}
-          </div>
-          <div class="sym-axis" aria-hidden="true"></div>
-          <div class="sym-half">
-            ${rightHalf.flat().map(v => `<div class="sym-cell ${v ? 'on' : ''}"></div>`).join('')}
-          </div>
+          <div class="sym-half">${leftHalf.flat().map(v => `<div class="sym-cell ${v ? 'on' : ''}"></div>`).join('')}</div>
+          <div class="sym-axis"></div>
+          <div class="sym-half">${rightHalf.flat().map(v => `<div class="sym-cell ${v ? 'on' : ''}"></div>`).join('')}</div>
         </div>
         <div class="row mt-1" style="justify-content:center;width:100%">
           <button class="btn btn-primary" id="syY" style="min-width:120px">Simetris</button>
           <button class="btn btn-secondary" id="syN" style="min-width:120px">Tidak Simetris</button>
         </div>
       `;
-      document.getElementById('syY').onclick = () => finish(isSym, isSym ? 'Tepat, cerminan kiri dan kanan sama persis.' : 'Tidak simetris, ada 1 sel yang berbeda.');
-      document.getElementById('syN').onclick = () => finish(!isSym, !isSym ? 'Tepat, ada 1 sel yang tidak simetris.' : 'Sebenarnya pola tersebut simetris.');
-    }
-    else if (gameId === 'obs_filter') {
-      const nums = shuffle([2,3,4,5,7,8,9,11,13]);
-      box.innerHTML = `<p>Pilih angka <strong>GENAP</strong>:</p><div class="row" style="justify-content:center">${nums.slice(0,6).map(n=>`<button class="btn btn-secondary" data-n="${n}">${n}</button>`).join('')}</div>`;
-      box.querySelectorAll('[data-n]').forEach(b => b.onclick = () => finish(Number(b.dataset.n) % 2 === 0));
-    }
-    else if (gameId === 'obs_size') {
-      const sizes = shuffle([22, 26, 30, 38]);
-      box.innerHTML = `<p>Ketuk lingkaran <strong>paling besar</strong>:</p><div class="row" style="justify-content:center;gap:14px">${sizes.map(s=>`<button data-s="${s}" style="width:${s}px;height:${s}px;border-radius:50%;background:var(--accent);border:none;cursor:pointer"></button>`).join('')}</div>`;
-      box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => finish(Number(b.dataset.s) === 38));
+      document.getElementById('syY').onclick = () => finish(isSym, isSym ? 'Tepat, cerminan sama persis.' : 'Ada 1 sel berbeda.');
+      document.getElementById('syN').onclick = () => finish(!isSym, !isSym ? 'Tepat, tidak simetris.' : 'Sebenarnya simetris.');
     }
 
+    else if (gameId === 'obs_filter') {
+      const rules = [
+        { name: 'GENAP', check: n => n % 2 === 0 },
+        { name: 'GANJIL', check: n => n % 2 === 1 },
+        { name: 'KELIPATAN 3', check: n => n % 3 === 0 }
+      ];
+      const rule = rules[diff === 1 ? randInt(0,1) : randInt(0,2)];
+      const count = diff === 1 ? 6 : diff === 2 ? 12 : 16;
+      const cols = diff === 1 ? 3 : 4;
+      const nums = Array.from({length: count}, () => randInt(2, diff === 3 ? 60 : 30));
+      if (!nums.some(rule.check)) nums[0] = rule.name === 'KELIPATAN 3' ? 9 : rule.name === 'GENAP' ? 8 : 7;
+      const targetIdxs = new Set(nums.map((n, i) => rule.check(n) ? i : -1).filter(i => i >= 0));
+      const picked = new Set();
+
+      box.innerHTML = `<p>Pilih <strong>SEMUA ${targetIdxs.size}</strong> angka <strong>${rule.name}</strong>:</p><div class="spot-grid" style="grid-template-columns:repeat(${cols},1fr);max-width:300px">${nums.map((n,i)=>`<button class="spot-cell" data-fi="${i}">${n}</button>`).join('')}</div>`;
+      box.querySelectorAll('[data-fi]').forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.fi);
+        if (picked.has(i)) return;
+        picked.add(i);
+        if (!targetIdxs.has(i)) {
+          b.classList.add('bad');
+          return finish(false, `Angka ${nums[i]} bukan ${rule.name}.`);
+        }
+        b.classList.add('ok');
+        if (picked.size === targetIdxs.size) finish(true, `Semua ${targetIdxs.size} angka ${rule.name} ditemukan!`);
+      });
+    }
+
+    else if (gameId === 'obs_size') {
+      const count = diff === 1 ? 4 : diff === 2 ? 6 : 9;
+      const base = 26;
+      const step = diff === 1 ? 5 : diff === 2 ? 3 : 2;
+      const sizes = [];
+      for (let i = 0; i < count - 1; i++) sizes.push(base + (i % 3) * step);
+      const maxSz = base + 3 * step;
+      sizes.push(maxSz);
+      const shuffled = shuffle(sizes);
+
+      box.innerHTML = `<p>Ketuk lingkaran <strong>PALING BESAR</strong> (${count} pilihan):</p><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;max-width:300px;margin:12px auto">${shuffled.map(s=>`<button data-s="${s}" style="width:${s}px;height:${s}px;border-radius:50%;background:var(--accent);border:2px solid transparent;cursor:pointer;padding:0"></button>`).join('')}</div>`;
+      box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => finish(Number(b.dataset.s) === maxSz, Number(b.dataset.s) === maxSz ? `Ukuran terbesar: ${maxSz}px.` : `Salah, ukuran Anda ${b.dataset.s}px (terbesar: ${maxSz}px).`));
+    }
+
+    /* ===== INGATAN ===== */
     else if (gameId === 'ing_trail') {
-      const len = diff + 2; const seq = Array.from({length: len}, () => randInt(0, 3));
+      const side = diff === 1 ? 2 : diff === 2 ? 3 : 4;
+      const totalCells = side * side;
+      const len = diff === 1 ? 3 : diff === 2 ? 5 : 7;
+      const speed = diff === 1 ? 650 : diff === 2 ? 520 : 400;
+      const seq = Array.from({length: len}, () => randInt(0, totalCells - 1));
       let step = 0, user = [];
-      box.innerHTML = `<p>Perhatikan urutan:</p><div class="spot-grid" style="grid-template-columns:repeat(2,1fr);max-width:160px">${[0,1,2,3].map(i=>`<button class="spot-cell" data-k="${i}">${i+1}</button>`).join('')}</div>`;
+
+      box.innerHTML = `<p>Perhatikan <strong>${len} langkah</strong> di grid ${side}×${side}:</p><div class="spot-grid" style="grid-template-columns:repeat(${side},1fr);max-width:${side===2?'170px':side===3?'240px':'300px'}">${Array.from({length:totalCells}).map((_,i)=>`<button class="spot-cell" data-k="${i}">${i+1}</button>`).join('')}</div>`;
       const cells = box.querySelectorAll('[data-k]');
       const iv = setInterval(() => {
         cells.forEach(c => c.classList.remove('lit'));
-        if (step < seq.length) { cells[seq[step]].classList.add('lit'); step++; }
-        else {
-          clearInterval(iv); box.querySelector('p').textContent = 'Ulangi urutannya!';
+        if (step < seq.length) {
+          setTimeout(() => { if (cells[seq[step]]) cells[seq[step]].classList.add('lit'); step++; }, 60);
+        } else {
+          clearInterval(iv);
+          box.querySelector('p').innerHTML = `Ulangi <strong>${len} urutan</strong> tadi!`;
           cells.forEach(c => c.onclick = () => {
-            user.push(Number(c.dataset.k));
-            if (user[user.length - 1] !== seq[user.length - 1]) return finish(false, 'Urutan meleset.');
-            if (user.length === seq.length) finish(true, 'Urutan tepat!');
+            const idx = Number(c.dataset.k);
+            c.classList.add('lit'); setTimeout(() => c.classList.remove('lit'), 160);
+            user.push(idx);
+            if (user[user.length - 1] !== seq[user.length - 1]) return finish(false, `Meleset di langkah ke-${user.length}.`);
+            if (user.length === seq.length) finish(true, `${len} langkah tepat di grid ${side}×${side}!`);
           });
         }
-      }, 650);
+      }, speed);
       activeCleanup = () => clearInterval(iv);
     }
+
+    else if (gameId === 'ing_nback') {
+      const nBack = diff === 1 ? 2 : diff === 2 ? 2 : 3;
+      const letters = ['A','B','C','D','E','F'];
+      const seq = Array.from({length: nBack}, () => letters[randInt(0, letters.length - 1)]);
+      const isMatch = Math.random() < 0.4;
+      const last = isMatch ? seq[0] : shuffle(letters.filter(x => x !== seq[0]))[0];
+      seq.push(last);
+
+      box.innerHTML = `<p><strong>${nBack}-Back:</strong> <span class="mono" style="font-size:1.35rem">${seq.join(' → ')}</span></p><p class="muted">Apakah huruf terakhir sama dengan ${nBack} langkah sebelumnya (${seq[0]})?</p><div class="row"><button class="btn btn-primary" id="nbY">Sama</button><button class="btn btn-secondary" id="nbN">Beda</button></div>`;
+      document.getElementById('nbY').onclick = () => finish(isMatch, isMatch ? `Benar, ${last} = ${seq[0]}.` : `Beda, ${last} ≠ ${seq[0]}.`);
+      document.getElementById('nbN').onclick = () => finish(!isMatch, !isMatch ? `Benar, ${last} ≠ ${seq[0]}.` : `Sebenarnya sama (${last} = ${seq[0]}).`);
+    }
+
     else if (gameId === 'ing_rev') {
-      const arr = Array.from({length: 2 + diff}, () => randInt(1, 9));
-      box.innerHTML = `<p>Hafalkan: <strong class="mono" style="font-size:1.5rem">${arr.join(' ')}</strong></p>`;
+      const len = diff === 1 ? 3 : diff === 2 ? 5 : 6;
+      const arr = Array.from({length: len}, () => randInt(1, 9));
+      box.innerHTML = `<p>Hafalkan ${len} angka:</p><div class="mono" style="font-size:1.8rem;font-weight:700;letter-spacing:6px;margin:10px 0">${arr.join('')}</div>`;
       const tm = setTimeout(() => {
-        box.innerHTML = `<p>Ketik terbalik (tanpa spasi):</p><input type="text" id="rvi" style="max-width:140px;text-align:center"><button class="btn btn-primary mt-1" id="rvb">Cek</button>`;
-        document.getElementById('rvb').onclick = () => finish(document.getElementById('rvi').value.trim() === [...arr].reverse().join(''), `Benar: ${[...arr].reverse().join('')}`);
-      }, 1700);
+        box.innerHTML = `<p>Ketik terbalik (tanpa spasi):</p><input type="text" id="rvi" style="max-width:160px;text-align:center" inputmode="numeric"><button class="btn btn-primary mt-1" id="rvb">Cek</button>`;
+        document.getElementById('rvb').onclick = () => finish(document.getElementById('rvi').value.trim() === [...arr].reverse().join(''), `Jawaban benar: ${[...arr].reverse().join('')}`);
+      }, diff === 1 ? 1800 : diff === 2 ? 2200 : 2500);
       activeCleanup = () => clearTimeout(tm);
     }
+
     else if (gameId === 'ing_match') {
-      const arr = shuffle([1,1,2,2]); let open = [], matched = 0;
-      box.innerHTML = `<p>Cocokkan semua pasangan:</p><div class="spot-grid" style="grid-template-columns:repeat(2,1fr);max-width:160px">${arr.map((v,i)=>`<button class="spot-cell" data-k="${i}">?</button>`).join('')}</div>`;
+      const pairs = diff === 1 ? 2 : diff === 2 ? 6 : 8;
+      const cols = diff === 1 ? 2 : 4;
+      const arr = shuffle(Array.from({length: pairs}, (_, i) => [i+1, i+1]).flat());
+      let open = [], matched = 0, locked = false;
+
+      box.innerHTML = `<p>Cocokkan <strong>${pairs} pasangan</strong> angka:</p><div class="spot-grid" style="grid-template-columns:repeat(${cols},1fr);max-width:${cols===2?'170px':'300px'}">${arr.map((v,i)=>`<button class="spot-cell" data-k="${i}">?</button>`).join('')}</div>`;
       box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
-        const i = Number(b.dataset.k); if (open.includes(i) || b.classList.contains('ok')) return;
+        const i = Number(b.dataset.k);
+        if (locked || open.includes(i) || b.classList.contains('ok')) return;
         b.textContent = arr[i]; open.push(i);
         if (open.length === 2) {
           const [a, c] = open; const els = box.querySelectorAll('[data-k]');
-          if (arr[a] === arr[c]) { els[a].classList.add('ok'); els[c].classList.add('ok'); matched += 2; if (matched === 4) finish(true); }
-          else setTimeout(() => { els[a].textContent = '?'; els[c].textContent = '?'; }, 450);
-          open = [];
+          if (arr[a] === arr[c]) {
+            els[a].classList.add('ok'); els[c].classList.add('ok');
+            matched += 2; open = [];
+            if (matched === arr.length) finish(true, `Semua ${pairs} pasangan cocok!`);
+          } else {
+            locked = true;
+            setTimeout(() => { els[a].textContent = '?'; els[c].textContent = '?'; open = []; locked = false; }, 450);
+          }
         }
       });
     }
+
     else if (gameId === 'ing_shop') {
-      const pool = shuffle(['Susu','Roti','Kopi','Gula','Teh','Telur']); const list = pool.slice(0,3), fake = pool[3];
-      box.innerHTML = `<p>Ingat daftar: <strong>${list.join(', ')}</strong></p>`;
+      const count = diff === 1 ? 3 : diff === 2 ? 5 : 7;
+      const pool = shuffle(SHOP_ITEMS);
+      const list = pool.slice(0, count);
+      const fake = pool[count];
+      const opts = shuffle([...list.slice(0, Math.min(3, count)), fake]);
+
+      box.innerHTML = `<p>Hafalkan <strong>${count} item</strong> belanja ini:</p><div class="mt-1">${list.map(x=>`<span class="word-chip">${x}</span>`).join('')}</div>`;
       const tm = setTimeout(() => {
-        box.innerHTML = `<p>Mana yang <strong>TIDAK</strong> ada di daftar?</p><div class="row">${shuffle([...list,fake]).map(x=>`<button class="btn btn-secondary" data-sh="${x}">${x}</button>`).join('')}</div>`;
-        box.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => finish(b.dataset.sh === fake));
-      }, 1500);
+        box.innerHTML = `<p>Mana yang <strong>TIDAK</strong> ada di daftar tadi?</p><div class="row" style="justify-content:center">${opts.map(x=>`<button class="btn btn-secondary" data-sh="${x}">${x}</button>`).join('')}</div>`;
+        box.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => finish(b.dataset.sh === fake, `Yang tidak ada: ${fake}.`));
+      }, diff === 1 ? 1800 : diff === 2 ? 2600 : 3200);
       activeCleanup = () => clearTimeout(tm);
     }
+
     else if (gameId === 'ing_poscol') {
-      const cols = shuffle(['Hijau','Biru','Merah','Kuning']);
-      box.innerHTML = `<p><strong>Kiri = ${cols[0]}</strong>, <strong>Kanan = ${cols[1]}</strong>.</p><button class="btn btn-primary mt-1" id="pcGo">Lanjut</button>`;
-      document.getElementById('pcGo').onclick = () => {
-        box.innerHTML = `<p>Warna kotak <strong>Kanan</strong> tadi?</p><div class="row">${shuffle([cols[0],cols[1]]).map(x=>`<button class="btn btn-secondary" data-pc="${x}">${x}</button>`).join('')}</div>`;
-        box.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => finish(b.dataset.pc === cols[1]));
-      };
-    }
-    else if (gameId === 'ing_nummiss') {
-      const base = [1,2,3,4,5,6,7]; const miss = randInt(2,6);
-      const shown = shuffle(base.filter(x => x !== miss));
-      box.innerHTML = `<p>Angka yang hilang (1–7): <strong>${shown.join(', ')}</strong></p><input type="number" id="nmi" style="max-width:100px;text-align:center"><button class="btn btn-primary mt-1" id="nmb">Jawab</button>`;
-      document.getElementById('nmb').onclick = () => finish(Number(document.getElementById('nmi').value) === miss);
-    }
-    else if (gameId === 'ing_chain') {
-      const w = shuffle(WORDS).slice(0,3); const qIdx = randInt(0,2);
-      box.innerHTML = `<p>Rantai kata: <strong>${w.join(' → ')}</strong></p><button class="btn btn-primary mt-1" id="chG">Uji</button>`;
-      document.getElementById('chG').onclick = () => {
-        box.innerHTML = `<p>Apa kata ke-${qIdx+1}?</p><div class="row">${shuffle(w).map(x=>`<button class="btn btn-secondary" data-w="${x}">${x}</button>`).join('')}</div>`;
-        box.querySelectorAll('[data-w]').forEach(b => b.onclick = () => finish(b.dataset.w === w[qIdx]));
-      };
+      const palette = [
+        { name: 'Hijau', hex: '#2D6A4F' },
+        { name: 'Biru', hex: '#2563EB' },
+        { name: 'Merah', hex: '#DC2626' },
+        { name: 'Kuning', hex: '#D97706' },
+        { name: 'Ungu', hex: '#7C3AED' },
+        { name: 'Abu', hex: '#4B5563' }
+      ];
+      const count = diff === 1 ? 3 : diff === 2 ? 4 : 6;
+      const cols = count <= 3 ? 3 : count === 4 ? 2 : 3;
+      const pickedCols = shuffle(palette).slice(0, count);
+      const targetIdx = randInt(0, count - 1);
+      const opts = shuffle(palette.slice(0, Math.max(4, count)).map(p => p.name).includes(pickedCols[targetIdx].name) ? palette.slice(0, Math.max(4, count)) : [pickedCols[targetIdx], ...palette.slice(0, 3)]);
+
+      box.innerHTML = `<p>Ingat <strong>${count} warna</strong> &amp; posisinya!</p><div class="poscol-grid" style="grid-template-columns:repeat(${cols},1fr)">${pickedCols.map((c,i)=>`<div class="poscol-box" style="background:${c.hex}">${i+1}</div>`).join('')}</div>`;
+      const tm = setTimeout(() => {
+        box.innerHTML = `<p>Apa warna kotak <strong>nomor ${targetIdx+1}</strong> tadi?</p><div class="poscol-grid" style="grid-template-columns:repeat(${cols},1fr)">${pickedCols.map((_,i)=>`<div class="poscol-box ${i===targetIdx?'':'hidden-box'}" style="${i===targetIdx?'background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent);text-shadow:none':''}">${i===targetIdx?'?':i+1}</div>`).join('')}</div><div class="row mt-1" style="justify-content:center">${opts.map(o=>`<button class="btn btn-secondary" data-pc="${o.name}">${o.name}</button>`).join('')}</div>`;
+        box.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => finish(b.dataset.pc === pickedCols[targetIdx].name, `Kotak ${targetIdx+1} berwarna ${pickedCols[targetIdx].name}.`));
+      }, diff === 1 ? 2000 : diff === 2 ? 2500 : 3000);
+      activeCleanup = () => clearTimeout(tm);
     }
 
-    else if (gameId === 'str_grid5') {
-      const vals = Array.from({length: 9}, () => randInt(1, 5));
-      const score = i => { const r = Math.floor(i/3), c = i%3; return [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].reduce((s,[rr,cc])=>s+(rr>=0&&rr<3&&cc>=0&&cc<3?vals[rr*3+cc]:0), 0); };
-      const best = Math.max(...vals.map((_,i) => score(i)));
-      box.innerHTML = `<p>Pilih sel dengan jumlah tetangga ortogonal tertinggi:</p><div class="spot-grid" style="grid-template-columns:repeat(3,1fr);max-width:200px">${vals.map((v,i)=>`<button class="spot-cell" data-g="${i}">${v}</button>`).join('')}</div>`;
-      box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const sc = score(Number(b.dataset.g)); finish(sc === best, `Skor tetangga Anda: ${sc} (terbaik: ${best}).`); });
+    else if (gameId === 'ing_nummiss') {
+      const maxN = diff === 1 ? 7 : diff === 2 ? 10 : 15;
+      const base = Array.from({length: maxN}, (_, i) => i + 1);
+      const miss = randInt(2, maxN - 1);
+      const shown = shuffle(base.filter(x => x !== miss));
+      const opts = shuffle([miss, ...shuffle([miss-2, miss-1, miss+1, miss+2].filter(v => v >= 1 && v <= maxN && v !== miss)).slice(0,3)]);
+
+      box.innerHTML = `<p>Angka mana yang <strong>HILANG</strong> (rentang 1–${maxN})?</p><div class="card-muted mono" style="font-size:1.15rem;letter-spacing:2px;max-width:300px">${shown.join(' · ')}</div><div class="row mt-2" style="justify-content:center">${opts.map(v=>`<button class="btn btn-secondary" data-nm="${v}" style="min-width:56px">${v}</button>`).join('')}</div>`;
+      box.querySelectorAll('[data-nm]').forEach(b => b.onclick = () => finish(Number(b.dataset.nm) === miss, `Angka yang hilang adalah ${miss}.`));
     }
+
+    else if (gameId === 'ing_chain') {
+      const count = diff === 1 ? 3 : diff === 2 ? 4 : 5;
+      const w = shuffle(WORDS).slice(0, count);
+      const qIdx = randInt(0, count - 1);
+      box.innerHTML = `<p>Hafalkan rantai <strong>${count} kata</strong>:</p><div class="mt-1">${w.map((x,i)=>`<span class="word-chip">${i+1}. ${x}</span>`).join('')}</div>`;
+      const tm = setTimeout(() => {
+        box.innerHTML = `<p>Apa kata pada posisi <strong>ke-${qIdx+1}</strong>?</p><div class="row" style="justify-content:center">${shuffle(w).map(x=>`<button class="btn btn-secondary" data-w="${x}">${x}</button>`).join('')}</div>`;
+        box.querySelectorAll('[data-w]').forEach(b => b.onclick = () => finish(b.dataset.w === w[qIdx], `Kata ke-${qIdx+1} adalah "${w[qIdx]}".`));
+      }, diff === 1 ? 2000 : diff === 2 ? 2600 : 3200);
+      activeCleanup = () => clearTimeout(tm);
+    }
+
+    /* ===== STRATEGI (VISUAL UPGRADE) ===== */
+    else if (gameId === 'str_grid5') {
+      const side = diff === 1 ? 3 : diff === 2 ? 4 : 5;
+      const vals = Array.from({length: side * side}, () => randInt(1, diff === 3 ? 9 : 5));
+      const score = i => {
+        const r = Math.floor(i / side), c = i % side;
+        return [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].reduce((s,[rr,cc]) => s + (rr>=0 && rr<side && cc>=0 && cc<side ? vals[rr*side+cc] : 0), 0);
+      };
+      const best = Math.max(...vals.map((_,i) => score(i)));
+      box.innerHTML = `<p>Pilih 1 sel dengan <strong>total nilai tetangga</strong> (atas/bawah/kiri/kanan) tertinggi:</p><div class="spot-grid" style="grid-template-columns:repeat(${side},1fr);max-width:${side===5?'310px':'240px'}">${vals.map((v,i)=>`<button class="spot-cell" data-g="${i}">${v}</button>`).join('')}</div>`;
+      box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+        const idx = Number(b.dataset.g);
+        const sc = score(idx);
+        b.classList.add(sc === best ? 'ok' : 'bad');
+        finish(sc === best, `Skor tetangga sel pilihan Anda: ${sc} (terbaik: ${best}).`);
+      });
+    }
+
     else if (gameId === 'str_nim') {
-      let coins = 5 + diff;
+      let coins = diff === 1 ? 6 : diff === 2 ? 9 : 13;
       const draw = () => {
-        box.innerHTML = `<p>Sisa koin: <strong>${coins}</strong>. Jangan ambil koin terakhir!</p><div class="row">${[1,2,3].filter(x=>x<=coins).map(n=>`<button class="btn btn-primary" data-t="${n}">Ambil ${n}</button>`).join('')}</div>`;
+        box.innerHTML = `<p>Sisa koin: <strong>${coins}</strong>. Jangan ambil koin terakhir!</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:260px;margin:10px auto">${Array.from({length:coins}).map(()=>`<span style="width:22px;height:22px;border-radius:50%;background:var(--warn);display:inline-block"></span>`).join('')}</div><div class="row" style="justify-content:center">${[1,2,3].filter(x=>x<=coins).map(n=>`<button class="btn btn-primary" data-t="${n}">Ambil ${n}</button>`).join('')}</div>`;
         box.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
           coins -= Number(b.dataset.t);
           if (coins <= 0) return finish(false, 'Anda mengambil koin terakhir.');
           const ai = coins === 1 ? 1 : Math.min(coins - 1, Math.max(1, (coins - 1) % 4));
           coins -= ai;
-          if (coins <= 0) return finish(true, 'Lawan mengambil koin terakhir! Anda menang.');
+          if (coins <= 0) return finish(true, `Lawan mengambil koin terakhir! Anda menang.`);
           draw();
         });
       }; draw();
     }
+
     else if (gameId === 'str_path') {
-      const dirs = ['Utara','Timur','Selatan','Barat']; let d = randInt(0,3); const start = dirs[d];
-      const turns = [randInt(0,1)?'Kanan':'Kiri', randInt(0,1)?'Kanan':'Kiri'];
+      const dirs = ['Utara','Timur','Selatan','Barat'];
+      let d = randInt(0,3); const start = dirs[d];
+      const stepCount = diff === 1 ? 2 : diff === 2 ? 3 : 4;
+      const turns = Array.from({length: stepCount}, () => randInt(0,1) ? 'Kanan' : 'Kiri');
       turns.forEach(t => { d = (d + (t === 'Kanan' ? 1 : 3)) % 4; });
-      box.innerHTML = `<p>Mulai <strong>${start}</strong> → ${turns[0]} → ${turns[1]}. Arah akhir?</p><div class="row">${dirs.map(x=>`<button class="btn btn-secondary" data-p="${x}">${x}</button>`).join('')}</div>`;
+      box.innerHTML = `<p>Mulai hadap <strong>${start}</strong> → ${turns.join(' → ')}. Arah akhir?</p><div class="row" style="justify-content:center">${dirs.map(x=>`<button class="btn btn-secondary" data-p="${x}">${x}</button>`).join('')}</div>`;
       box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => finish(b.dataset.p === dirs[d], `Arah akhir: ${dirs[d]}.`));
     }
+
     else if (gameId === 'str_scale') {
       const labels = shuffle(['A','B','C']);
-      box.innerHTML = `<p><strong>${labels[0]} > ${labels[1]}</strong> dan <strong>${labels[1]} > ${labels[2]}</strong>. Paling berat?</p><div class="row">${shuffle(labels).map(x=>`<button class="btn btn-secondary" data-sc="${x}">${x}</button>`).join('')}</div>`;
-      box.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => finish(b.dataset.sc === labels[0]));
-    }
-    else if (gameId === 'str_logic') {
-      const gates = [{ l: '1 AND 0', a: 0 }, { l: '1 OR 0', a: 1 }, { l: '1 XOR 1', a: 0 }, { l: '0 XOR 1', a: 1 }];
-      const q = gates[randInt(0, gates.length - 1)];
-      box.innerHTML = `<p>Hasil dari <strong>${q.l}</strong> adalah?</p><div class="row"><button class="btn btn-secondary" data-g="0">0</button><button class="btn btn-secondary" data-g="1">1</button></div>`;
-      box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => finish(Number(b.dataset.g) === q.a));
-    }
-    else if (gameId === 'str_short') {
-      const opts = shuffle([{l:'3 + 6',v:9},{l:'2 + 5',v:7},{l:'4 + 4',v:8}]);
-      box.innerHTML = `<p>Rute A→B berbiaya terkecil:</p><div class="row">${opts.map(o=>`<button class="btn btn-secondary" data-r="${o.v}">${o.l}</button>`).join('')}</div>`;
-      box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => finish(Number(b.dataset.r) === 7));
-    }
-    else if (gameId === 'str_block') {
-      box.innerHTML = `<p>Target bergerak lurus dari kiri ke kanan di baris tengah. Blokir di:</p><div class="row"><button class="btn btn-secondary" data-b="mid">Tengah Jalur</button><button class="btn btn-secondary" data-b="top">Pojok Atas</button></div>`;
-      box.querySelectorAll('[data-b]').forEach(b => b.onclick = () => finish(b.dataset.b === 'mid'));
+      const heaviest = labels[0], mid = labels[1], lightest = labels[2];
+      const p1 = Math.random() > 0.5 ? [heaviest, mid] : [mid, heaviest];
+      const p2 = Math.random() > 0.5 ? [mid, lightest] : [lightest, mid];
+      const scales = shuffle([p1, p2]);
+
+      const drawScaleSVG = (left, right) => {
+        const leftHeavy = (left === heaviest) || (left === mid && right === lightest);
+        const rot = leftHeavy ? -10 : 10;
+        return `<svg viewBox="0 0 160 80" style="width:150px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border)">
+          <polygon points="72,72 88,72 80,44" fill="var(--text-muted)"/>
+          <g transform="rotate(${rot} 80 44)">
+            <line x1="20" y1="44" x2="140" y2="44" stroke="var(--text)" stroke-width="4" stroke-linecap="round"/>
+            <rect x="20" y="18" width="26" height="26" rx="5" fill="var(--accent)"/>
+            <text x="33" y="36" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">${left}</text>
+            <rect x="114" y="18" width="26" height="26" rx="5" fill="var(--warn)"/>
+            <text x="127" y="36" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">${right}</text>
+          </g>
+        </svg>`;
+      };
+
+      box.innerHTML = `<p>Amati dua neraca di bawah. Benda mana yang <strong>PALING BERAT</strong>?</p><div class="row mt-1" style="justify-content:center;gap:14px">${scales.map(s=>drawScaleSVG(s[0],s[1])).join('')}</div><div class="row mt-2" style="justify-content:center">${shuffle(labels).map(x=>`<button class="btn btn-secondary" data-sc="${x}" style="min-width:64px">${x}</button>`).join('')}</div>`;
+      box.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => finish(b.dataset.sc === heaviest, `Urutan berat: ${heaviest} > ${mid} > ${lightest}.`));
     }
 
+    else if (gameId === 'str_logic') {
+      const gates = diff === 1
+        ? [{ l: '1 AND 0', a: 0 }, { l: '1 OR 0', a: 1 }, { l: '1 AND 1', a: 1 }, { l: '0 OR 0', a: 0 }]
+        : [{ l: '1 XOR 1', a: 0 }, { l: '0 XOR 1', a: 1 }, { l: '1 NAND 1', a: 0 }, { l: '1 NOR 0', a: 0 }];
+      const q = gates[randInt(0, gates.length - 1)];
+      box.innerHTML = `<p>Hasil keluaran gerbang logika:</p><div class="mono" style="font-size:1.8rem;font-weight:800;margin:10px 0">${q.l}</div><div class="row" style="justify-content:center"><button class="btn btn-secondary" data-g="0" style="min-width:80px">0</button><button class="btn btn-secondary" data-g="1" style="min-width:80px">1</button></div>`;
+      box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => finish(Number(b.dataset.g) === q.a, `${q.l} = ${q.a}.`));
+    }
+
+    else if (gameId === 'str_short') {
+      const w1 = randInt(2,5), w2 = randInt(2,5), w3 = randInt(2,6), w4 = randInt(2,6);
+      const top = w1 + w2, bot = w3 + w4;
+      const best = top <= bot ? 'Atas' : 'Bawah';
+      box.innerHTML = `
+        <p>Pilih jalur dari <strong>A</strong> ke <strong>D</strong> dengan total biaya terkecil:</p>
+        <svg viewBox="0 0 280 120" style="width:100%;max-width:300px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border)">
+          <line x1="40" y1="60" x2="140" y2="25" stroke="var(--accent)" stroke-width="3"/>
+          <line x1="140" y1="25" x2="240" y2="60" stroke="var(--accent)" stroke-width="3"/>
+          <line x1="40" y1="60" x2="140" y2="95" stroke="var(--warn)" stroke-width="3"/>
+          <line x1="140" y1="95" x2="240" y2="60" stroke="var(--warn)" stroke-width="3"/>
+          <text x="82" y="34" font-size="13" font-weight="bold" fill="var(--text)">${w1}</text>
+          <text x="190" y="34" font-size="13" font-weight="bold" fill="var(--text)">${w2}</text>
+          <text x="82" y="92" font-size="13" font-weight="bold" fill="var(--text)">${w3}</text>
+          <text x="190" y="92" font-size="13" font-weight="bold" fill="var(--text)">${w4}</text>
+          <circle cx="40" cy="60" r="14" fill="var(--text)"/><text x="40" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">A</text>
+          <circle cx="140" cy="25" r="12" fill="var(--accent)"/><text x="140" y="29" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">B</text>
+          <circle cx="140" cy="95" r="12" fill="var(--warn)"/><text x="140" y="99" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">C</text>
+          <circle cx="240" cy="60" r="14" fill="var(--text)"/><text x="240" y="65" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">D</text>
+        </svg>
+        <div class="row mt-2" style="justify-content:center">
+          <button class="btn btn-primary" id="srT">Jalur Atas (A→B→D)</button>
+          <button class="btn btn-secondary" id="srB">Jalur Bawah (A→C→D)</button>
+        </div>
+      `;
+      document.getElementById('srT').onclick = () => finish(best === 'Atas' || top === bot, `Atas = ${top}, Bawah = ${bot}.`);
+      document.getElementById('srB').onclick = () => finish(best === 'Bawah' || top === bot, `Atas = ${top}, Bawah = ${bot}.`);
+    }
+
+    else if (gameId === 'str_block') {
+      const targetRow = randInt(1, 3);
+      box.innerHTML = `<p>Target (★) akan melaju lurus ke KANAN di baris ${targetRow+1}. Klik <strong>1 petak</strong> di depannya untuk memblokir:</p><div class="spot-grid" style="grid-template-columns:repeat(5,1fr);max-width:270px">${Array.from({length:25}).map((_,i)=>{const r=Math.floor(i/5),c=i%5;const isStar=(r===targetRow&&c===0);return `<button class="spot-cell ${isStar?'target-node':''}" data-bl="${i}">${isStar?'★':''}</button>`;}).join('')}</div>`;
+      box.querySelectorAll('[data-bl]').forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.bl), r = Math.floor(i/5), c = i%5;
+        if (r === targetRow && c === 0) return;
+        const ok = r === targetRow && c > 0;
+        b.classList.add(ok ? 'wall' : 'bad'); b.textContent = ok ? '#' : '×';
+        finish(ok, ok ? `Berhasil memblokir jalur lurus di baris ${targetRow+1}!` : `Gagal, target tetap lolos lewat baris ${targetRow+1}.`);
+      });
+    }
+
+    /* ===== REFLEKS & FOKUS ===== */
     else if (gameId === 'ref_gonogo') {
       const isGo = Math.random() > 0.35; box.innerHTML = `<p>Tunggu sinyal...</p>`;
       const tm = setTimeout(() => {
         const t0 = performance.now();
         box.innerHTML = `<div style="width:90px;height:90px;border-radius:50%;background:${isGo?'var(--success)':'var(--danger)'};margin:10px auto"></div><button class="btn btn-primary" id="gnBtn">KETUK!</button>`;
-        const fail = setTimeout(() => { if (!isGo) finish(true, 'Berhasil menahan respons pada Merah.'); }, 1400);
+        const fail = setTimeout(() => { if (!isGo) finish(true, 'Berhasil menahan diri pada Merah.'); }, 1300);
         document.getElementById('gnBtn').onclick = () => { clearTimeout(fail); finish(isGo, isGo ? `Reaksi: ${Math.round(performance.now()-t0)} ms.` : 'Seharusnya menahan diri pada Merah.'); };
       }, randInt(600, 1200));
       activeCleanup = () => clearTimeout(tm);
     }
+
     else if (gameId === 'ref_stroop') {
-      const items = [{ t: 'MERAH', c: '#2D5A4A', a: 'Hijau' }, { t: 'HIJAU', c: '#B4433B', a: 'Merah' }, { t: 'BIRU', c: '#A8761A', a: 'Kuning' }];
+      const items = [
+        { t: 'MERAH', c: '#2D5A4A', a: 'Hijau' },
+        { t: 'HIJAU', c: '#B4433B', a: 'Merah' },
+        { t: 'BIRU', c: '#A8761A', a: 'Kuning' },
+        { t: 'KUNING', c: '#2563EB', a: 'Biru' }
+      ];
       const q = items[randInt(0, items.length - 1)];
-      box.innerHTML = `<p>Pilih <strong>WARNA TINTA</strong> teks ini:</p><div style="font-size:2rem;font-weight:800;color:${q.c};margin:10px 0">${q.t}</div><div class="row">${shuffle(['Merah','Hijau','Kuning']).map(x=>`<button class="btn btn-secondary" data-st="${x}">${x}</button>`).join('')}</div>`;
-      box.querySelectorAll('[data-st]').forEach(b => b.onclick = () => finish(b.dataset.st === q.a));
+      box.innerHTML = `<p>Pilih <strong>WARNA TINTA</strong> teks ini:</p><div style="font-size:2.1rem;font-weight:800;color:${q.c};margin:10px 0">${q.t}</div><div class="row" style="justify-content:center">${shuffle(['Merah','Hijau','Kuning','Biru']).map(x=>`<button class="btn btn-secondary" data-st="${x}">${x}</button>`).join('')}</div>`;
+      box.querySelectorAll('[data-st]').forEach(b => b.onclick = () => finish(b.dataset.st === q.a, `Warna tinta: ${q.a}.`));
     }
+
     else if (gameId === 'ref_flank') {
-      const dir = Math.random() > 0.5 ? '→' : '←';
-      const flank = Math.random() > 0.5 ? '→' : '←';
-      box.innerHTML = `<p>Arah panah <strong>TENGAH</strong>:</p><div style="font-size:2rem;letter-spacing:6px;margin:10px 0">${flank} ${flank} ${dir} ${flank} ${flank}</div><div class="row"><button class="btn btn-secondary" id="flL">Kiri (←)</button><button class="btn btn-secondary" id="flR">Kanan (→)</button></div>`;
-      document.getElementById('flL').onclick = () => finish(dir === '←'); document.getElementById('flR').onclick = () => finish(dir === '→');
+      const dirs = diff === 1 ? ['←', '→'] : ['←', '→', '↑', '↓'];
+      const dir = dirs[randInt(0, dirs.length - 1)];
+      const flank = dirs[randInt(0, dirs.length - 1)];
+      const pad = diff === 1 ? 2 : diff === 2 ? 3 : 4;
+      const line = `${(flank + ' ').repeat(pad)}${dir}${' ' + (flank + ' ').repeat(pad)}`;
+
+      box.innerHTML = `<p>Pilih arah panah yang tepat di <strong>TENGAH</strong>:</p><div style="font-size:1.9rem;letter-spacing:4px;margin:14px 0;font-weight:700">${line}</div><div class="row" style="justify-content:center">${dirs.map(d=>`<button class="btn btn-secondary" data-fl="${d}" style="min-width:60px;font-size:1.25rem">${d}</button>`).join('')}</div>`;
+      box.querySelectorAll('[data-fl]').forEach(b => b.onclick = () => finish(b.dataset.fl === dir, `Panah tengah: ${dir}.`));
     }
+
     else if (gameId === 'ref_oddeven') {
-      const n = randInt(10, 99);
-      box.innerHTML = `<div style="font-size:2.2rem;font-weight:700">${n}</div><div class="row mt-1"><button class="btn btn-secondary" id="oe1">Ganjil</button><button class="btn btn-secondary" id="oe2">Genap</button></div>`;
-      document.getElementById('oe1').onclick = () => finish(n % 2 === 1); document.getElementById('oe2').onclick = () => finish(n % 2 === 0);
+      const n = randInt(diff === 1 ? 10 : 100, diff === 1 ? 99 : 999);
+      box.innerHTML = `<div style="font-size:2.4rem;font-weight:700">${n}</div><div class="row mt-1" style="justify-content:center"><button class="btn btn-secondary" id="oe1">Ganjil</button><button class="btn btn-secondary" id="oe2">Genap</button></div>`;
+      document.getElementById('oe1').onclick = () => finish(n % 2 === 1, `${n} adalah ${n%2?'Ganjil':'Genap'}.`);
+      document.getElementById('oe2').onclick = () => finish(n % 2 === 0, `${n} adalah ${n%2?'Ganjil':'Genap'}.`);
     }
+
     else if (gameId === 'ref_target') {
       let c = 0; const target = randInt(3, 8);
       box.innerHTML = `<p>Hentikan tepat di angka <strong>${target}</strong>!</p><div class="mono" id="tgN" style="font-size:2.4rem;font-weight:700">0</div><button class="btn btn-primary mt-1" id="tgB">Hentikan</button>`;
-      const iv = setInterval(() => { c = (c + 1) % 10; const e = document.getElementById('tgN'); if (e) e.textContent = c; }, diff === 1 ? 520 : diff === 2 ? 360 : 250);
+      const iv = setInterval(() => { c = (c + 1) % 10; const e = document.getElementById('tgN'); if (e) e.textContent = c; }, diff === 1 ? 520 : diff === 2 ? 340 : 220);
       activeCleanup = () => clearInterval(iv);
-      document.getElementById('tgB').onclick = () => { clearInterval(iv); finish(c === target, `Berhenti di angka ${c}.`); };
+      document.getElementById('tgB').onclick = () => { clearInterval(iv); finish(c === target, `Berhenti di angka ${c} (target ${target}).`); };
     }
+
     else if (gameId === 'ref_switch') {
       const isParity = Math.random() > 0.5; const n = randInt(1, 9);
       if (isParity) {
-        box.innerHTML = `<span class="pill pill-accent mb-1">Aturan: GANJIL / GENAP</span><div style="font-size:2rem;font-weight:700">${n}</div><div class="row mt-1"><button class="btn btn-secondary" id="sw1">Ganjil</button><button class="btn btn-secondary" id="sw2">Genap</button></div>`;
-        document.getElementById('sw1').onclick = () => finish(n % 2 === 1); document.getElementById('sw2').onclick = () => finish(n % 2 === 0);
+        box.innerHTML = `<span class="pill pill-accent mb-1">Aturan: GANJIL / GENAP</span><div style="font-size:2.2rem;font-weight:700">${n}</div><div class="row mt-1" style="justify-content:center"><button class="btn btn-secondary" id="sw1">Ganjil</button><button class="btn btn-secondary" id="sw2">Genap</button></div>`;
+        document.getElementById('sw1').onclick = () => finish(n % 2 === 1);
+        document.getElementById('sw2').onclick = () => finish(n % 2 === 0);
       } else {
-        box.innerHTML = `<span class="pill pill-accent mb-1">Aturan: BESAR / KECIL dari 5</span><div style="font-size:2rem;font-weight:700">${n === 5 ? 6 : n}</div><div class="row mt-1"><button class="btn btn-secondary" id="sw1">Besar</button><button class="btn btn-secondary" id="sw2">Kecil</button></div>`;
         const val = n === 5 ? 6 : n;
-        document.getElementById('sw1').onclick = () => finish(val > 5); document.getElementById('sw2').onclick = () => finish(val < 5);
+        box.innerHTML = `<span class="pill pill-accent mb-1">Aturan: BESAR / KECIL dari 5</span><div style="font-size:2.2rem;font-weight:700">${val}</div><div class="row mt-1" style="justify-content:center"><button class="btn btn-secondary" id="sw1">Besar</button><button class="btn btn-secondary" id="sw2">Kecil</button></div>`;
+        document.getElementById('sw1').onclick = () => finish(val > 5);
+        document.getElementById('sw2').onclick = () => finish(val < 5);
       }
     }
+
     else if (gameId === 'ref_rhythm') {
-      let taps = 0;
-      box.innerHTML = `<p>Ketuk stabil sebanyak 4 kali:</p><button class="btn btn-primary" id="rhB" style="min-width:140px">KETUK (0/4)</button>`;
-      document.getElementById('rhB').onclick = () => { taps += 1; document.getElementById('rhB').textContent = `KETUK (${taps}/4)`; if (taps >= 4) finish(true, 'Ritme selesai stabil.'); };
+      const targetInterval = diff === 1 ? 1000 : diff === 2 ? 750 : 550;
+      const tolerance = diff === 1 ? 220 : diff === 2 ? 150 : 100;
+      let startTs = null, taps = [], pulseIv = null;
+
+      box.innerHTML = `
+        <p>Ketuk <strong>4 kali</strong> tepat mengikuti denyut metronom (${targetInterval} ms, toleransi ±${tolerance} ms).</p>
+        <div class="rhythm-ring" id="rhRing">SIAP</div>
+        <button class="btn btn-primary" id="rhB" style="min-width:160px">MULAI &amp; KETUK</button>
+        <div class="muted mt-1" id="rhInfo" style="font-size:0.82rem">Menunggu ketukan pertama...</div>
+      `;
+      const ring = document.getElementById('rhRing');
+      const info = document.getElementById('rhInfo');
+
+      pulseIv = setInterval(() => {
+        ring.classList.add('pulse');
+        playTone('tick');
+        setTimeout(() => ring.classList.remove('pulse'), 140);
+      }, targetInterval);
+      activeCleanup = () => clearInterval(pulseIv);
+
+      document.getElementById('rhB').onclick = () => {
+        const now = performance.now();
+        if (!startTs) {
+          startTs = now;
+          taps.push(0);
+          info.textContent = 'Ketukan 1/4 tercatat. Lanjut mengikuti irama!';
+          document.getElementById('rhB').textContent = 'KETUK (1/4)';
+          return;
+        }
+        const elapsed = now - startTs;
+        taps.push(elapsed);
+        const count = taps.length;
+        document.getElementById('rhB').textContent = `KETUK (${count}/4)`;
+        if (count >= 4) {
+          clearInterval(pulseIv);
+          const diffs = [1,2,3].map(i => Math.abs((taps[i] - taps[i-1]) - targetInterval));
+          const avgErr = Math.round(diffs.reduce((a,b)=>a+b,0) / diffs.length);
+          const ok = avgErr <= tolerance;
+          finish(ok, `Rata-rata melenceng: ${avgErr} ms (batas lulus: ±${tolerance} ms).`);
+        } else {
+          info.textContent = `Ketukan ${count}/4 tercatat...`;
+        }
+      };
     }
   }
 
